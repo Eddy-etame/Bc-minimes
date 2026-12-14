@@ -75,7 +75,21 @@ if (!noelActif()) {
     if ((h.match(/class="noel-encart"/g) || []).length > 1) fautes.push(`${route} : plus d'un encart de Noël`);
     const court = h.match(/<span class="noel-bandeau__court">([^<]*)<\/span>/);
     if (court && court[1].length + " · dernier jour".length > 70) fautes.push(`${route} : bandeau mobile trop long (${court[1].length} car.)`);
-    if (h.includes('"@id":"https://boxe-toulouse.com/#salle"') || h.includes('"@id": "https://boxe-toulouse.com/#salle"')) {
+    /* les offres de Noël sont exigées là où la page DÉFINIT la salle (un nœud
+       typé #salle) ; une page qui ne fait que la citer peut s'en passer */
+    const ID = "https://boxe-toulouse.com/#salle";
+    const definit = [...h.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].some((m) => {
+      let trouve = false;
+      const marcher = (n) => {
+        if (trouve || !n || typeof n !== "object") return;
+        if (Array.isArray(n)) { n.forEach(marcher); return; }
+        if (n["@id"] === ID && n["@type"]) { trouve = true; return; }
+        Object.values(n).forEach(marcher);
+      };
+      try { marcher(JSON.parse(m[1])); } catch { /* un bloc illisible est le travail d'un autre garde */ }
+      return trouve;
+    });
+    if (definit || h.includes("#offre-noel-6-mois")) {
       for (const o of OFFRES_NOEL) {
         if (!h.includes(`"price":"${o.prix}.00"`)) fautes.push(`${route} : JSON-LD de Noël sans ${o.prix}.00`);
       }

@@ -404,3 +404,19 @@ html.noel-pop-ouvert { overflow: hidden; }
   .tar-note:has(.tar-note__v--noel) { top: 18%; }
   .page-head--tar:has(.tar-note__v--noel) .tar-head__meta { max-width: calc(100% - 17rem); }
 }
+
+/* ============ LISIBILITÉ DU MOT « NOËL » ET DU SIGNE « € » ============
+   Vu à l'écran le 14/12 : en capitales espacées de 10 à 12 px, le tréma de
+   « NOËL » tombe sous le pixel (on lit « NOEL ») et le « € » du Space Mono
+   se lit « e ». Le bandeau passe donc dans l'Archivo du texte courant, en
+   casse normale, et toute petite étiquette qui porte « Noël » quitte les
+   capitales. Le compte « J-17 » garde le Space Mono : ni accent, ni euro. */
+.noel-bandeau { font: 600 13px/1 var(--f-ui); letter-spacing: .005em; text-transform: none; }
+.noel-bandeau__jours { font: 700 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 767px) { .noel-bandeau { font-size: 12.5px; letter-spacing: 0; } }
+.noel-hero__k, .noel-encart__k, .noel-pop__kicker, .noel-duo__k,
+.trustbar__item--noel .trustbar__v,
+.tar-note__v--noel + .tar-note__l,
+.offer--noel .offer__tag, .tarif--noel .tarif__badge,
+.promo-wheel[data-noel-offre="1"] .promo-wheel__flag { text-transform: none; letter-spacing: .03em; }
+.noel-hero__k, .noel-encart__k, .noel-pop__kicker, .noel-duo__k { font-size: 12.5px; }
