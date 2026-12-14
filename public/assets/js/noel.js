@@ -70,20 +70,9 @@ export function compte(t = Date.now()) {
    un horaire, un formulaire ou un texte légal. */
 const PAGES_CALMES = new Set(["contact", "plannings", "mentions-legales"]);
 
-/* ======================== LE BANDEAU DU HAUT =========================
-   Le HTML vient du build (NoelBandeau.astro) : sa hauteur est réservée
-   avant la première peinture, donc rien ne bouge. Ce module câble la
-   croix. Fermé, il le reste 24 h (le script de tête relit la date). */
-const CLE_BANDEAU = "bcm-noel-bandeau";
-function monterBandeau() {
-  const x = document.querySelector(".noel-bandeau__x");
-  x?.addEventListener("click", () => {
-    document.documentElement.setAttribute("data-noel-clos", "");
-    try { localStorage.setItem(CLE_BANDEAU, String(Date.now())); } catch (e) { /* navigation privée : fermé pour cette page */ }
-    /* le focus ne doit pas tomber dans le vide : il passe au contenu */
-    document.getElementById("main")?.focus?.({ preventScroll: true });
-  });
-}
+/* LE BANDEAU DU HAUT : son HTML vient du build (NoelBandeau.astro), sa
+   croix et son compte des jours du script de tête (NoelTete.astro), pour
+   marcher aussi sur les pages qui ne chargent aucun module. */
 
 /* ===================== LE PANNEAU DE LA ROULETTE =====================
    La roulette flottante reste le rappel discret de toujours. Ce qui
@@ -239,22 +228,12 @@ export function boutonNav(ou) {
     : `<a class="nav__noel" href="${lienNoel("nav", "barre")}" aria-label="Offres de Noël"><span class="noel-nav__etoile" aria-hidden="true">★</span>Noël</a>`;
 }
 
-/* Les blocs servis par le build (accueil, encarts) reçoivent le compte
-   du jour ; un bloc resté dans une page en cache après l'heure est
-   masqué par le CSS (html sans data-noel). */
-function monterCompteurs() {
-  const c = compte();
-  document.querySelectorAll("[data-noel-jours]").forEach((el) => { el.textContent = el.dataset.noelJours === "long" ? c.long : c.court; });
-}
-
 /** Point d'entrée, appelé par site.js une fois la roulette posée. */
 export function monterNoel({ roulette } = {}) {
   if (!noelActif()) {
     document.documentElement.removeAttribute("data-noel");
     return;
   }
-  monterBandeau();
-  monterCompteurs();
   armerPanneau(roulette);
   /* la nuit tombe sur le 31 pendant que la page est ouverte : on éteint */
   const reste = FIN - Date.now();
