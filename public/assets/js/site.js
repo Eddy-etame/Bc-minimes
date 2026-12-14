@@ -3,7 +3,10 @@
    window.BC = { reveal, magnetic, refresh, media, split, scramble,
                  initKinetics, faq, lenis, velocity }
    ===================================================================== */
-import { NAV, LINKS, SALLE, MEDIA, CTA, CTA_HREF, NETWORK, PROMOS, prixVisuel } from "./data.js?v=b58";
+import { NAV, LINKS, SALLE, MEDIA, CTA, CTA_HREF, NETWORK, PROMOS, prixVisuel } from "./data.js?v=b59";
+/* Noël 2026 : la roulette, la barre et le menu lisent leurs offres de Noël
+   ici ; après le 31/12 à 23 h 59, ces fonctions rendent le site d'avant. */
+import { offresRoulette, boutonNav, monterNoel } from "./noel.js?v=b59";
 /* L’assistant : il promeut la pastille `.chatbot` (qui reste un lien tel:
    dans le HTML) en vraie conversation. Voir armChatbot() plus bas — le
    module ne descend QU’À l’intention de parler, jamais au premier rendu. */
@@ -36,7 +39,7 @@ function mountNav() {
   const path = currentPath();
   const links = NAV.filter((n) => n.top !== false).map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.label}</a>`
-  ).join("");
+  ).join("") + boutonNav("barre");
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav">
       <a class="nav__brand" href="/" aria-label="Boxing Center Minimes — accueil">
@@ -69,6 +72,7 @@ function mountNav() {
       </div>
       <nav class="menu__nav">${menuLinks}</nav>
       <div class="menu__foot">
+        ${boutonNav("menu")}
         <a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>
         <a class="btn btn--ghost" data-magnetic href="${CTA_HREF.second}"><span>${CTA.second}</span></a>
         <div style="display:flex;gap:1.4rem;flex-wrap:wrap">
@@ -126,6 +130,7 @@ function mountNav() {
       nav.classList.toggle("is-scrolled", y > 80);
       if (y > last && y > 400 && !menu.classList.contains("is-open")) nav.classList.add("is-hidden");
       else nav.classList.remove("is-hidden");
+      document.documentElement.classList.toggle("nav-cachee", nav.classList.contains("is-hidden"));
       last = y;
     },
   });
@@ -534,7 +539,7 @@ function armChatbot() {
   const load = () => {
     if (state !== "idle") return pending;
     state = "loading";
-    pending = import("./chatbot.js?v=b58")
+    pending = import("./chatbot.js?v=b59")
       .then(() => { state = "ready"; })
       .catch(() => { state = "failed"; });
     return pending;
@@ -590,7 +595,9 @@ function presentationAssistant() {
   try { if (sessionStorage.getItem(CLE)) return; } catch (e) { /* stockage indispo */ }
 
   let fait = false, bulle = null;
-  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel');
+  /* Noël 2026 : le panneau des offres de Noël passe avant la présentation
+     de l'assistant ; une visite n'a jamais les deux. */
+  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel, dialog.noel-pop') || document.documentElement.classList.contains("noel-pop-vu");
   const congedier = () => { if (bulle) { bulle.remove(); bulle = null; } };
   const ouvrir = () => pastille.click();
 
@@ -799,13 +806,21 @@ function promoOffers() {
     href: adu.href || CTA_HREF.adulte,
     cta: "Je m’inscris en adulte",
   });
-  return out;
+  return offresRoulette(out);
+}
+
+/* Le détail d'une case : le prix d'habitude barré pour une offre de Noël
+   (le lecteur d'écran entend « au lieu de »), le texte seul sinon. */
+function detailHTML(o) {
+  if (!o.barre) return o.detail.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const reste = o.detail.replace(`${o.barre} d’habitude · `, "");
+  return `<s aria-hidden="true">${o.barre}</s><span class="sr-only">au lieu de ${o.barre}</span> · ${reste}`;
 }
 
 function buildWheel(offers, inline) {
   const el = document.createElement(inline ? "div" : "aside");
   el.className = "promo-wheel" + (inline ? " promo-wheel--inline" : "");
-  el.setAttribute("aria-label", "Nos deux abonnements — étudiant, puis adulte");
+  el.setAttribute("aria-label", offers[0].noel ? "Les offres de Noël, puis nos deux abonnements" : "Nos deux abonnements — étudiant, puis adulte");
   const o2 = offers[1] || offers[0];
   /* Le ruban porte les faits des DEUX abonnements : même arrêtée sur
      l'un, la roulette dit qu'il en existe un second. */
@@ -814,7 +829,7 @@ function buildWheel(offers, inline) {
     .concat([{ t: "5", d: "salles du réseau" }, { t: "4", d: "semaines, renouvelables" }]);
   el.innerHTML = `
     <a class="promo-wheel__link" href="${offers[0].href}">
-      <span class="promo-wheel__flag">Sans engagement</span>
+      <span class="promo-wheel__flag">${offers[0].noel ? "Offres de Noël" : "Sans engagement"}</span>
       <span class="promo-wheel__stage" aria-hidden="true">
         <span class="promo-wheel__pointer"></span>
         <span class="promo-wheel__disc">
@@ -827,7 +842,7 @@ function buildWheel(offers, inline) {
       </span>
       <span class="promo-wheel__copy">
         <b class="promo-wheel__name">${offers[0].name}</b>
-        <span class="promo-wheel__detail">${offers[0].detail}</span>
+        <span class="promo-wheel__detail">${detailHTML(offers[0])}</span>
         <span class="promo-wheel__go">${offers[0].cta} <i aria-hidden="true">→</i></span>
       </span>
       <span class="promo-wheel__ticker" aria-hidden="true">
@@ -847,16 +862,19 @@ function armWheel(el, offers) {
   const name = el.querySelector(".promo-wheel__name");
   const detail = el.querySelector(".promo-wheel__detail");
   const go = el.querySelector(".promo-wheel__go");
+  const flag = el.querySelector(".promo-wheel__flag");
   let i = 0, timer = null, visible = true;
 
   const land = (n) => {
     const o = offers[n];
     core.innerHTML = prixVisuel(o.price);
     name.textContent = o.name;
-    detail.textContent = o.detail;
+    detail.innerHTML = detailHTML(o);
     go.firstChild.nodeValue = o.cta + " ";
     link.setAttribute("href", o.href);
     el.dataset.offer = String(n);
+    el.dataset.noelOffre = o.noel ? "1" : "0";
+    if (flag) flag.textContent = o.noel ? "Offres de Noël" : "Sans engagement";
   };
 
   const tour = () => {
@@ -883,7 +901,7 @@ function armWheel(el, offers) {
 
 function mountPromoWheels() {
   const offers = promoOffers();
-  if (!offers.length) return;
+  if (!offers.length) return null;
 
   /* 1. LES ROULETTES INTÉGRÉES — une par ancre `[data-promo]`, posée par
         la page à l'endroit où le prix devient la question suivante. */
@@ -898,7 +916,7 @@ function mountPromoWheels() {
   /* 2. LA ROULETTE FLOTTANTE — le rappel permanent. Elle s'efface quand
         une roulette intégrée est à l'écran : deux fois la même offre au
         même moment, c'est une de trop. */
-  if (document.querySelector("aside.promo-wheel")) return;
+  if (document.querySelector("aside.promo-wheel")) return document.querySelector("aside.promo-wheel");
   const wheel = buildWheel(offers, false);
   document.body.appendChild(wheel);
   armWheel(wheel, offers);
@@ -923,6 +941,7 @@ function mountPromoWheels() {
   } else {
     pastHero = true; sync();
   }
+  return wheel;
 }
 
 /* ------------------------- LES ÉTOILES D'AVIS ---------------------
@@ -964,7 +983,7 @@ alternate();
 revealNative();
 mountRatings();
 mountActionBar();
-mountPromoWheels();
+monterNoel({ roulette: mountPromoWheels() });
 initSmooth();
 initCursor();
 hydrateMedia(document);   // hydrate menu/footer bg video etc.

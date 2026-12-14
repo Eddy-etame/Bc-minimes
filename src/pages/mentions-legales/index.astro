@@ -1,4 +1,6 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
 import SiteContent from "../../components/SiteContent.astro";
 ---
 <!doctype html>
@@ -14,9 +16,9 @@ import SiteContent from "../../components/SiteContent.astro";
   <!-- Polices auto-hébergées (mêmes familles/graisses que le reste du site) -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-black-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/fonts.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/refonte.css?v=b58" />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/refonte.css?v=b59" />
 
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0a1020" />
@@ -70,8 +72,10 @@ import SiteContent from "../../components/SiteContent.astro";
     .legal p { line-height: 1.65; margin: 0 0 .8rem; }
     .legal a { text-decoration: underline; text-underline-offset: .2em; }
   </style>
+  <NoelTete ld={false} />
 </head>
 <body>
+  <NoelBandeau />
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 

@@ -72,28 +72,28 @@ export const CTA = {
 export const CTA_HREF = {
   /* l'abonnement adulte, 44,99 € les 4 semaines sans engagement — la
      destination de TOUT bouton « je m'inscris » */
-  primary: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+  primary: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
   /* les deux pièges, toujours dans cet ordre : l'étudiant, puis l'adulte */
-  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
-  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
+  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
   /* la séance d'essai à 10 € — la destination de TOUT bouton « essai » */
-  second: "https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+  second: "https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
 };
 
 /* Colonne vertébrale conversion — tout pointe vers la boutique box-plus.
    Liens VÉRIFIÉS le 2026-07-12, produits relus le 19/10/2026 (STANDARDS §1).
    Ne PAS inventer de tunnel : une adresse devinée sur la boutique = 404. */
 export const LINKS = {
-  essai: "https://boutique.boxingcenter.fr/seance-essai",   // essai 10€ — dernier recours (gong, FAQ), jamais en tête
-  abonnements: "https://boutique.boxingcenter.fr/abonnements",
-  enfants: "https://boutique.boxingcenter.fr/abonnements#enfants",
-  comptant: "https://boutique.boxingcenter.fr/abonnements#comptant",
-  coachings: "https://boutique.boxingcenter.fr/coachings",
-  materiel: "https://boutique.boxingcenter.fr/materiel",
+  essai: "https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",   // essai 10€ — dernier recours (gong, FAQ), jamais en tête
+  abonnements: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
+  enfants: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes#enfants",
+  comptant: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes#comptant",
+  coachings: "https://boutique.boxingcenter.fr/coachings?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
+  materiel: "https://boutique.boxingcenter.fr/materiel?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
   // maillage de marque : « Boutique » mène à la BOUTIQUE, pas à un rayon.
   // Elle pointait sur /materiel sous le libellé « Boutique » — le lien
   // mentait au clic, et Saint-Cyprien pointait déjà sur la racine. Parité.
-  boutique: "https://boutique.boxingcenter.fr/",
+  boutique: "https://boutique.boxingcenter.fr/?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
   groupe: "https://boxingcenter.fr/",
   facebook: "https://www.facebook.com/BoxingCenterToulouse/",
   instagram: "https://www.instagram.com/boxingcentertoulouse/",
@@ -117,7 +117,7 @@ export const PROMOS = {
       feature: "Le tarif sur justificatif : ta carte étudiante, et toute la salle est à toi",
       items: ["Renouvelé toutes les 4 semaines", "Cours illimités, accès libre compris", "Les 5 salles du réseau", "Sans engagement"],
       cta: "Je m’inscris en étudiant",
-      href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+      href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
       tag: "Étudiant",
       highlight: true,
     },
@@ -129,7 +129,7 @@ export const PROMOS = {
       feature: "Toutes les disciplines de la maison, et tu arrêtes quand tu veux",
       items: ["Renouvelé toutes les 4 semaines", "Cours illimités, accès libre compris", "Les 5 salles du réseau", "Sans engagement"],
       cta: "Je m’inscris · 44,99€",
-      href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+      href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
       tag: "Adulte",
       highlight: true,
     },
@@ -143,7 +143,7 @@ export const PROMOS = {
       feature: "6 mois 250€ · 12 mois 400€ — un seul paiement, aucun prélèvement",
       items: ["3 mois : 150€", "6 mois : 250€", "12 mois : 400€", "Réglé en une fois, à l’inscription"],
       cta: "Voir les formules comptant",
-      href: "https://boutique.boxingcenter.fr/abonnements#comptant",
+      href: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes#comptant",
       tag: "D’avance",
     },
     {
@@ -154,7 +154,7 @@ export const PROMOS = {
       feature: "Baby Boxe 3/6 à 250€ · éducative 7/11 · ados 12/16",
       items: ["Boxe éducative et ados : 295€/an, t-shirt du club inclus", "Baby Boxe 3/6 ans : 250€/an", "Un créneau par âge, mercredi et samedi", "Compétiteurs encadrés par Mehdi"],
       cta: "J’inscris mon enfant",
-      href: "https://boutique.boxingcenter.fr/abonnements",
+      href: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
     },
     {
       key: "essai",
@@ -164,7 +164,7 @@ export const PROMOS = {
       feature: "Toujours là ? Alors viens essayer — gants prêtés",
       items: ["Toutes les disciplines de la salle", "Gants et protections prêtés", "Sans engagement, sans dossier — tu viens, tu testes, tu décides"],
       cta: "Je viens essayer · 10€",
-      href: "https://boutique.boxingcenter.fr/seance-essai",
+      href: "https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
     },
   ],
 };

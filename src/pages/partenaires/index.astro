@@ -1,4 +1,6 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
 /* LES PARTENAIRES (30/11/2026) — page demandée pour tous les sites Boxing
    Center : l’activité de chaque partenaire, ses coordonnées, et ses remises
    s’il y en a. Chaque fiche reprend la composition des affiches « Merci à
@@ -65,11 +67,11 @@ const LD = JSON.stringify({
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-black-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/fonts.css?v=b58" />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=b59" />
   <link rel="preload" as="image" href={`${IMG}/affiche-merci-a-nos-partenaires-640.webp`} fetchpriority="high" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/club.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/refonte.css?v=b58" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/club.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/refonte.css?v=b59" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="canonical" href={URL} />
@@ -145,6 +147,7 @@ const LD = JSON.stringify({
     })();
   </script>
   <SiteContent />
+  <NoelTete ld={false} />
 </head>
 
 <body data-page="partenaires">
@@ -154,6 +157,7 @@ const LD = JSON.stringify({
   <div class="cursor__dot" aria-hidden="true"></div>
 
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -225,7 +229,7 @@ const LD = JSON.stringify({
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=b58"></script>
-  <script is:inline type="module" src="/assets/js/partenaires.js?v=b58"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=b59"></script>
+  <script is:inline type="module" src="/assets/js/partenaires.js?v=b59"></script>
 </body>
 </html>

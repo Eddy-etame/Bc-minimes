@@ -36,7 +36,7 @@ export const TARIFS = [
     feature: "Ta carte étudiante à l’inscription, et le ring est à toi au même titre que les autres",
     items: ["Cours illimités, toutes disciplines", "Les 5 salles du réseau", "Sans engagement"],
     cta: "Je m’inscris en étudiant",
-    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
     highlight: true,
   },
   {
@@ -47,7 +47,7 @@ export const TARIFS = [
     feature: "Les rings, les sacs, chaque cours du planning — tu restes tant que tu reviens",
     items: ["Cours illimités, toutes disciplines", "Les 5 salles du réseau", "Renouvelable, résiliable"],
     cta: "Je m’inscris · 44,99€",
-    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
     highlight: true,
   },
   {
@@ -57,7 +57,7 @@ export const TARIFS = [
     feature: "Baby Boxe 250€ · éducative · ados",
     items: ["Baby Boxe, éducative, ados", "Mercredi et samedi", "Matériel fourni"],
     cta: "Inscrire mon enfant",
-    href: "https://boutique.boxingcenter.fr/abonnements",
+    href: "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes",
     highlight: false,
   },
 ];

@@ -9,8 +9,9 @@
    l’accordéon partagé (window.BC.faq). ⚠ SANS FAQPage : la seule du site
    est celle de /contact/ — deux FAQPage, c’est deux URL en concurrence.
    ===================================================================== */
-import { PROMOS, SEASON_LABEL, prixGrand } from "./data.js?v=b58";
-import { REVIEWS, MONEY_FAQ } from "./data-argent.js?v=b58";
+import { PROMOS, SEASON_LABEL, prixGrand } from "./data.js?v=b59";
+import { REVIEWS, MONEY_FAQ } from "./data-argent.js?v=b59";
+import { cartesNoel, prixNoel, lienNoel, BOUTON_NOEL } from "./noel.js?v=b59";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -19,10 +20,20 @@ function renderSeason() {
   if (el) el.textContent = SEASON_LABEL;
 }
 
+/* Noël 2026 : les deux offres de Noël ouvrent la grille, jusqu’au 31/12. */
+const carteNoel = (c) => `<article class="offer offer--hot offer--noel">
+        <span class="offer__tag">Noël</span>
+        <h3 class="offer__name">${c.nom}</h3>
+        <div class="offer__price">${prixNoel(c)}<span class="offer__period">réglés une fois</span></div>
+        <p class="offer__feature">${c.accroche}</p>
+        <ul class="offer__items">${c.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+        <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "tarifs-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
+      </article>`;
+
 function renderOffers() {
   const box = $("#offers");
   if (!box) return;
-  box.innerHTML = PROMOS.cards
+  box.innerHTML = cartesNoel().map(carteNoel).join("") + PROMOS.cards
     .map(
       (c) => `<article class="offer ${c.highlight ? "offer--hot" : ""}">
         ${c.tag ? `<span class="offer__tag">${c.tag}</span>` : ""}

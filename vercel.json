@@ -73,6 +73,10 @@
     }
   ],
   "redirects": [
+    { "source": "/offre-noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/offre-noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
     { "source": "/sitemap", "destination": "/sitemap.xml", "statusCode": 308 },
     {
       "source": "/:path*",

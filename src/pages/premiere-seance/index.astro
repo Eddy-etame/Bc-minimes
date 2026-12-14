@@ -1,4 +1,9 @@
 ---
+import NoelTete from "../../components/NoelTete.astro";
+import NoelBandeau from "../../components/NoelBandeau.astro";
+import NoelEncart from "../../components/NoelEncart.astro";
+import { noelActif, lienNoel, OFFRES_NOEL, BOUTON_NOEL, prixNoel } from "../../../public/assets/js/noel.js";
+const noel = noelActif();
 import SiteContent from "../../components/SiteContent.astro";
 import { SALLE, combien, creneaux, enLettres, joursFr } from "../../semaine.mjs";
 
@@ -27,6 +32,8 @@ import { SALLE, combien, creneaux, enLettres, joursFr } from "../../semaine.mjs"
    mènerait à une fiche vide.
    ===================================================================== */
 const B = "https://boutique.boxingcenter.fr/materiel/produit/";
+/* Noël 2026 : chaque lien vers la boutique porte la campagne noel-2026 jusqu’au 31/12. */
+const UTM = "?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes";
 const JOUR_MEME = "retrait possible le jour même";
 const H48 = "retrait sous 48 h";
 const pieds = creneaux((c) => c.disc === "pieds-poings");
@@ -104,14 +111,14 @@ const materiel = [
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-black-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/fonts.css?v=b58" />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=b59" />
 
   <!-- LCP : l’en-tête est construite en JS → invisible au preload scanner (§5.8) -->
   <link rel="preload" as="image" href="/assets/img/photos/minimes-bandes-mains.webp" fetchpriority="high" />
 
-  <link rel="stylesheet" href="/assets/css/base.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/club.css?v=b58" />
-  <link rel="stylesheet" href="/assets/css/refonte.css?v=b58" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/club.css?v=b59" />
+  <link rel="stylesheet" href="/assets/css/refonte.css?v=b59" />
 
   <meta name="keywords" content="première séance de boxe Toulouse, débuter la boxe Toulouse, cours de boxe débutant Minimes, essai boxe 10 euros Toulouse, je n’ai jamais boxé, salle de boxe Barrière de Paris, boxe anglaise débutant 31200, first boxing class Toulouse, beginner boxing Toulouse, try boxing Toulouse Minimes" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -424,6 +431,7 @@ const materiel = [
     })();
   </script>
   <SiteContent />
+  <NoelTete />
 </head>
 
 <body data-page="premiere-seance">
@@ -433,6 +441,7 @@ const materiel = [
   <div class="cursor__dot" aria-hidden="true"></div>
 
   <a class="sr-only" href="#main">Aller au contenu</a>
+  <NoelBandeau />
   <div id="nav"></div>
   <div id="drawer"></div>
 
@@ -496,6 +505,11 @@ const materiel = [
       </div>
     </section>
 
+    <NoelEncart
+      titre="Une séance d’essai, et six mois derrière si elle te plaît."
+      texte="Tu sors de ta première séance convaincu avant le 31 décembre ? Six mois coûtent alors 149 € au lieu de 250 €, inscription et badge compris : tu reviens dès le lendemain."
+      contenu="premiere-seance" />
+
     <!-- ==================== CE QU’ON NE FAIT PAS ==================
          Les trois peurs qui font renoncer avant d’appeler. Nommées, puis
          démenties par un fait vérifiable de CETTE salle — jamais par un
@@ -558,13 +572,24 @@ const materiel = [
           <p class="muted" style="margin-top:1.2rem">Et si tu sais déjà que tu vas revenir, ne paie pas deux fois. L’abonnement est à <b style="color:var(--bone)">36,99 €</b> toutes les quatre semaines avec ta carte étudiante, <b style="color:var(--bone)">44,99 €</b> sinon : cours illimités, toutes les disciplines, et tu t’arrêtes quand tu veux. Les formules comptant sur 3, 6 ou 12 mois et l’école dès 3 ans sont détaillées sur <a href="/tarifs/" style="color:var(--bone);text-decoration:underline">la page tarifs</a>.</p>
         </div>
         <div class="prix-note" data-reveal>
+          {noel && (
+            <div class="noel-duo" data-noel-seul>
+              <p class="noel-duo__k"><span aria-hidden="true">★</span> Offres de Noël · badge et inscription inclus</p>
+              <ul class="noel-duo__offres">
+                {OFFRES_NOEL.map((o) => (
+                  <li class="noel-duo__offre"><span class="noel-duo__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
+                ))}
+              </ul>
+              <a class="btn btn--noel noel-duo__go" data-magnetic href={lienNoel("piege", "premiere-seance")}><span>{BOUTON_NOEL}</span></a>
+            </div>
+          )}
           <div class="prix-note__v"><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>36</b><i>€99</i></span></span><span class="sr-only">36,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">étudiant · carte étudiante requise</span></div>
           <div class="prix-note__v"><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>44</b><i>€99</i></span></span><span class="sr-only">44,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">adulte · 4 semaines</span></div>
-          <p class="muted">Deux tarifs, les mêmes cours illimités, et aucune durée minimale à tenir.</p>
+          <p class="muted">{noel ? "Jusqu’au 31 décembre, Noël passe en tête ; derrière, deux tarifs aux mêmes cours illimités, sans durée minimale." : "Deux tarifs, les mêmes cours illimités, et aucune durée minimale à tenir."}</p>
           <div class="prix-note__cta">
-            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes"><span>Étudiant · 36,99€</span></a>
-            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes"><span>Adulte · 44,99€</span></a>
-            <a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai"><span>Je viens essayer · 10€</span></a>
+            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Étudiant · 36,99€</span></a>
+            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Adulte · 44,99€</span></a>
+            <a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Je viens essayer · 10€</span></a>
           </div>
         </div>
       </div>
@@ -614,7 +639,7 @@ const materiel = [
               <p class="ask__a">{m.d}</p>
               <ul class="mat__liste">
                 {m.articles.map((a) => (
-                  <li><a href={a.url}><span>{a.nom} <span aria-hidden="true">↗</span></span><small>{a.detail}</small></a></li>
+                  <li><a href={a.url + UTM}><span>{a.nom} <span aria-hidden="true">↗</span></span><small>{a.detail}</small></a></li>
                 ))}
               </ul>
             </article>
@@ -652,7 +677,7 @@ const materiel = [
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script is:inline type="module" src="/assets/js/site.js?v=b58"></script>
-  <script is:inline type="module" src="/assets/js/premiere.js?v=b58"></script>
+  <script is:inline type="module" src="/assets/js/site.js?v=b59"></script>
+  <script is:inline type="module" src="/assets/js/premiere.js?v=b59"></script>
 </body>
 </html>

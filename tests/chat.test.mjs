@@ -97,3 +97,19 @@ test("assistant Minimes : cascade robuste et repli local", async (t) => {
 
   assert.match(localAnswer("Vous avez des cours pour les enfants ?"), /dès 3 ans/i);
 });
+
+/* Noël 2026 : jusqu’au 31/12 23 h 59 (Paris), la base locale vend les deux
+   offres de Noël d’abord ; l’essai garde sa réponse à 10 €. */
+test("assistant Minimes : les offres de Noël passent devant, puis s’effacent à l’heure", async () => {
+  const { noelActif, NOEL_FIN } = await import("../public/assets/js/noel.js");
+  assert.equal(NOEL_FIN, "2026-12-31T23:59:59+01:00");
+  assert.equal(noelActif(Date.parse("2026-12-31T23:59:58+01:00")), true);
+  assert.equal(noelActif(Date.parse("2027-01-01T00:00:00+01:00")), false);
+  if (!noelActif()) return;
+  const noel = localAnswer("Vous avez une promo pour Noël ?");
+  assert.match(noel, /149 €[\s\S]*250 €[\s\S]*99 €[\s\S]*150 €/);
+  assert.match(noel, /badge/i);
+  assert.match(noel, /\[boutons: noel, etudiant, adulte\]/);
+  assert.match(localAnswer("C’est combien l’abonnement ?"), /^En ce moment, le meilleur prix, ce sont les offres de Noël[\s\S]*36,99 €[\s\S]*44,99 €/);
+  assert.match(localAnswer("Combien coûte la séance d'essai ?"), /10€/);
+});

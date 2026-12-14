@@ -1,0 +1,406 @@
+/* =====================================================================
+   MINIMES · noel.css — Noël 2026, jusqu'au 31/12 à 23 h 59 (Paris)
+
+   RÈGLE : Noël ne pose aucun objet étranger sur le site. Il parle avec ce
+   que le site a déjà — le chapô en Space Mono capitales espacées, les
+   chiffres dans l'Archivo Black du lettrage, le bouton maison (aplat, filet
+   2 px, balayage vertical au survol) — et n'y ajoute que trois encres,
+   imposées pour tout le réseau :
+     · la NUIT  #0B0D22 — c'est déjà le navy-900 du logo, le fond du héros ;
+     · l'OR     #F2B24A — l'étoile, les prix, le bouton de Noël ;
+     · le ROUGE #E8001C — le seul trait qui barre le prix d'habitude.
+   L'image, quand il en faut une, est celle de la campagne (le ring
+   illuminé en sapin, visuel réseaux sociaux RVB), jamais une illustration.
+   Tout [data-noel-seul] s'efface de lui-même après la date.
+   ===================================================================== */
+:root {
+  --noel-nuit: #0B0D22;
+  --noel-or: #F2B24A;
+  --noel-or-clair: #FFD27F;
+  --noel-rouge: #E8001C;
+  --noel-h: 38px;
+}
+
+html[data-noel-fini] [data-noel-seul] { display: none !important; }
+
+/* =============================== LE BANDEAU ==========================
+   Sans script, il reste dans le flux (il prend sa place lui-même). Avec,
+   il se fixe en haut, la page descend de sa hauteur et la barre se pose
+   dessous — dès la première peinture : aucun décalage. Il part avec la
+   barre quand elle se cache, et quand le menu s'ouvre. */
+.noel-bandeau {
+  position: relative;
+  z-index: 8100;
+  height: var(--noel-h);
+  display: flex;
+  align-items: stretch;
+  background: var(--noel-nuit);
+  color: rgba(255, 255, 255, .78);
+  box-shadow: inset 0 -1px 0 rgba(242, 178, 74, .28);
+  font: 700 11px/1 var(--f-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: transform .45s var(--ease-out);
+}
+html[data-noel] .noel-bandeau { position: fixed; inset: 0 0 auto 0; }
+html[data-noel] body { padding-top: var(--noel-h); }
+html[data-noel] .nav { top: var(--noel-h); }
+html[data-noel] .hero { min-height: calc(100svh - var(--noel-h)); }
+html[data-noel] .nav.is-hidden { transform: translateY(calc(-110% - var(--noel-h))); }
+html.nav-cachee .noel-bandeau,
+html.is-menu-open .noel-bandeau { transform: translateY(-100%); }
+html.is-menu-open .nav { top: 0; }
+html[data-noel-clos] .noel-bandeau { display: none; }
+html[data-noel-clos] body { padding-top: 0; }
+html[data-noel-clos] .nav { top: 0; }
+html[data-noel-clos] .hero { min-height: 100svh; }
+html[data-noel-clos] .nav.is-hidden { transform: translateY(-110%); }
+
+.noel-bandeau__lien {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1ch;
+  padding-inline: clamp(.8rem, 2vw, 1.4rem) .2rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.noel-bandeau__long, .noel-bandeau__court { overflow: hidden; text-overflow: ellipsis; }
+.noel-bandeau__court { display: none; }
+.noel-bandeau b { color: #fff; font-weight: 700; }
+.noel-bandeau s { color: rgba(255, 255, 255, .5); text-decoration: line-through 1.5px var(--noel-rouge); }
+.noel-bandeau__etoile, .noel-bandeau__jours { color: var(--noel-or); }
+.noel-bandeau__go { color: var(--noel-or); transition: transform .35s var(--ease-out); }
+.noel-bandeau__lien:hover b { text-decoration: underline 1px var(--noel-or); text-underline-offset: 4px; }
+.noel-bandeau__lien:hover .noel-bandeau__go,
+.noel-bandeau__lien:focus-visible .noel-bandeau__go { transform: translateX(4px); }
+.noel-bandeau__lien:focus-visible,
+.noel-bandeau__x:focus-visible { outline: 2px solid var(--noel-or); outline-offset: -4px; }
+.noel-bandeau__x {
+  flex: none;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, .6);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color .25s;
+}
+.noel-bandeau__x:hover { color: #fff; }
+@media (max-width: 767px) {
+  .noel-bandeau__long { display: none; }
+  .noel-bandeau__court { display: inline; }
+  .noel-bandeau { letter-spacing: .1em; font-size: 10.5px; }
+  .noel-bandeau__lien { gap: .9ch; }
+}
+
+/* =========================== LE PRIX DE NOËL =========================
+   149 dans l'Archivo du lettrage, l'euro collé, le prix d'habitude en
+   petit, barré d'un trait rouge. Le lecteur d'écran entend la phrase
+   entière : « 149 euros au lieu de 250 euros ». */
+.noel-prix { display: inline-flex; color: inherit; }
+.noel-prix__vu { display: inline-flex; align-items: baseline; }
+.noel-prix__vu b { font: 400 1em/.9 var(--f-display); letter-spacing: -.03em; }
+.noel-prix__vu i { margin-left: .04em; font: 400 .46em/1 var(--f-display); font-style: normal; align-self: flex-start; padding-top: .08em; }
+.noel-prix__vu s {
+  margin-left: .6em;
+  font: 700 .3em/1 var(--f-ui, system-ui);
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, .62);
+  text-decoration: line-through 2px var(--noel-rouge);
+  text-decoration-skip-ink: none;
+  white-space: nowrap;
+}
+
+/* =========================== LE BOUTON MAISON, EN OR =================
+   Le même bouton que tout le site (forme, filet, capitale, balayage
+   vertical) : seules ses encres changent. */
+.btn.btn--noel { background: var(--noel-or); border-color: var(--noel-or); color: var(--noel-nuit); box-shadow: 0 10px 30px rgba(242, 178, 74, .22); }
+.btn.btn--noel::after { background: #fff; }
+.btn.btn--noel:hover, .btn.btn--noel:active { color: var(--noel-nuit); border-color: #fff; transform: translateY(-2px); box-shadow: 0 16px 36px rgba(242, 178, 74, .3); }
+
+/* ============================= LE HÉROS ===============================
+   Ordinateur : une colonne à droite de la copie, calée sur la même ligne
+   de base, dans le vide que laisse la vidéo ; aucune boîte, seulement un
+   halo de nuit sans bord qui garde le texte lisible sur l'image claire.
+   Téléphone : il prend la place du bouton 44,99 € ; le bas du héros cède
+   la hauteur qu'il faut et le lettrage remonte d'autant. */
+.noel-hero { position: relative; color: #fff; }
+.noel-hero__k {
+  display: flex;
+  align-items: center;
+  gap: .9ch;
+  margin: 0 0 1rem;
+  font: 700 var(--step--2)/1 var(--f-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.noel-hero__etoile { color: var(--noel-or); animation: noel-scintille 3.6s ease-in-out infinite; }
+.noel-hero__k [data-noel-jours] { color: var(--noel-or); }
+.noel-hero__offres { display: flex; gap: clamp(1.4rem, 3vw, 2.6rem); margin: 0; padding: 0; list-style: none; }
+.noel-hero__offre { display: grid; gap: .45rem; }
+.noel-hero__duree { font: 700 var(--step--2)/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.noel-hero .noel-prix { font-size: clamp(2.9rem, 4.6vw, 4.2rem); }
+.noel-hero__offre:first-child .noel-prix { color: var(--noel-or); }
+.noel-hero__inclus { margin: 1rem 0 0; font: 600 var(--step--1)/1.4 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .82); }
+.noel-hero__go { margin-top: .8rem; }
+.noel-hero__apres { margin: .8rem 0 0; font: 600 var(--step--1)/1.4 var(--f-ui, var(--f-body)); }
+.noel-hero__apres a { color: rgba(255, 255, 255, .82); text-decoration: underline 1px rgba(242, 178, 74, .55); text-underline-offset: 4px; }
+.noel-hero__apres a:hover { color: #fff; text-decoration-color: var(--noel-or); }
+@media (min-width: 821px) {
+  .hero__inner:has(.noel-hero) { position: relative; }
+  .noel-hero {
+    position: absolute;
+    right: 0;
+    bottom: clamp(3.6rem, 8.5vh, 5.4rem);
+    width: min(460px, 38vw);
+  }
+  .noel-hero::before {
+    content: "";
+    position: absolute;
+    inset: -3.5rem -4rem -3rem -4rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(11, 13, 34, .82), rgba(11, 13, 34, .5) 55%, transparent);
+    pointer-events: none;
+  }
+  .noel-hero__go { width: 100%; }
+}
+@media (max-width: 820px) {
+  html[data-noel] .hero__cta { display: none; }
+  html[data-noel] .hero { padding-bottom: calc(33.33svh - 150px); }
+  html[data-noel] .hero-a__knock { padding-top: calc(33.33svh - 96px); }
+  .noel-hero { margin-top: 1.4rem; }
+  .noel-hero__k { margin-bottom: .75rem; letter-spacing: .2em; }
+  .noel-hero__offres { gap: 1.6rem; }
+  .noel-hero .noel-prix { font-size: 2.55rem; }
+  .noel-hero__inclus { margin-top: .75rem; font-size: 12.5px; }
+  .noel-hero__go { width: 100%; margin-top: .6rem; padding-inline: 1rem; }
+  .noel-hero__apres { margin-top: .6rem; font-size: 12.5px; }
+}
+
+/* ======================= LE BOUTON DE LA NAVIGATION ===================
+   Un lien de plus dans la barre, dans la même capitale que les autres,
+   doré et précédé de l'étoile ; dans le menu, le bouton maison en or. */
+.nav__links .nav__noel { display: inline-flex; align-items: center; gap: .5ch; color: var(--noel-or); }
+.nav__links .nav__noel::after { background: var(--noel-or); }
+/* sur la barre blanche, l'or passe au bronze : 5,2:1 sur blanc */
+.nav.is-scrolled .nav__links .nav__noel { color: #9A6000; }
+.noel-nav__etoile { font-size: .9em; }
+
+/* =============================== LES ENCARTS ========================== */
+.noel-encart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  width: var(--wrap, min(92vw, 1280px));
+  margin: clamp(2.4rem, 6vw, 4.5rem) auto;
+  border-radius: var(--radius-lg);
+  background: var(--noel-nuit);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(11, 13, 34, .18);
+}
+.noel-encart__visuel { position: relative; min-height: 240px; }
+.noel-encart__visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.noel-encart__visuel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, var(--noel-nuit));
+}
+.noel-encart__corps { padding: clamp(1.6rem, 3.4vw, 3rem); }
+.noel-encart__k { margin: 0 0 1rem; font: 700 var(--step--2)/1.3 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--noel-or); }
+.noel-encart__t { margin: 0 0 .8rem; font: 400 clamp(1.5rem, 2.8vw, 2.3rem)/.98 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; text-wrap: balance; color: #fff; }
+.noel-encart__p { margin: 0 0 1.4rem; max-width: 48ch; font: 500 var(--step-0)/1.55 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .8); }
+.noel-encart__offres { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.4rem, 3vw, 2.4rem); margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.noel-encart__offre { display: grid; gap: .4rem; }
+.noel-encart__duree { font: 700 var(--step--2)/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .66); }
+.noel-encart .noel-prix { font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+.noel-encart__offre:first-child .noel-prix { color: var(--noel-or); }
+.noel-encart__eco { font: 600 12.5px/1.3 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .62); }
+.noel-encart__inclus { margin: 0 0 .8rem; font: 600 var(--step--1)/1.4 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .78); }
+@media (max-width: 899px) {
+  .noel-encart { grid-template-columns: minmax(0, 1fr); }
+  .noel-encart__visuel { min-height: 0; aspect-ratio: 1200 / 622; }
+  .noel-encart__visuel::after { background: linear-gradient(180deg, transparent 55%, var(--noel-nuit)); }
+  .noel-encart__go { width: 100%; padding-inline: 1rem; }
+}
+
+/* ========================= LES GRILLES DE PRIX =========================
+   Dans une grille claire, les deux cartes de Noël sont les seules de nuit :
+   l'œil les trouve d'abord, l'étudiant et l'adulte suivent. */
+.offer.offer--noel,
+.tarif.tarif--noel {
+  background: var(--noel-nuit);
+  border-color: var(--noel-nuit);
+  color: #fff;
+  --bone: #fff;
+  --read: rgba(255, 255, 255, .8);
+  --steel: rgba(255, 255, 255, .7);
+  --mark: var(--noel-or);
+  --line: rgba(255, 255, 255, .14);
+}
+.offer--noel .noel-prix,
+.tarif--noel .noel-prix { font-size: clamp(2.8rem, 5.4vw, 3.8rem); color: var(--noel-or); }
+.offer--noel .offer__tag,
+.tarif--noel .tarif__badge { background: var(--noel-or); color: var(--noel-nuit); }
+.offer--noel .offer__period { margin-left: .8ch; font: 700 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.offer--noel .offer__items li, .tarif--noel .tarif__items li { color: rgba(255, 255, 255, .8); }
+.offer--noel .btn--noel, .tarif--noel .btn--noel { width: 100%; padding-inline: 1rem; }
+
+/* ===================== LA ROULETTE EN TENUE DE NOËL =================== */
+.promo-wheel[data-noel-offre="1"] .promo-wheel__flag { background: var(--noel-or); color: var(--noel-nuit); }
+.promo-wheel__detail s { text-decoration: line-through 1.5px var(--noel-rouge); }
+.promo-wheel.is-hidden-noel { opacity: 0 !important; pointer-events: none; }
+
+/* ============================== LE PANNEAU ============================ */
+.noel-pop {
+  width: min(540px, calc(100vw - 2rem));
+  max-height: min(92vh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--noel-nuit);
+  color: #fff;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .55);
+}
+.noel-pop::backdrop { background: rgba(5, 7, 20, .58); backdrop-filter: blur(3px); }
+.noel-pop[open] { animation: noel-pop-entre .5s var(--ease-out) both; }
+.noel-pop[open]::backdrop { animation: noel-voile .5s ease both; }
+.noel-pop__visuel { position: relative; height: 210px; }
+.noel-pop__visuel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; }
+.noel-pop__visuel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--noel-nuit)); }
+.noel-pop__boite { position: relative; padding: 0 clamp(1.4rem, 3.6vw, 2.2rem) clamp(1.4rem, 3.6vw, 2.1rem); }
+.noel-pop__x {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 13, 34, .66);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .25s;
+}
+.noel-pop__x:hover { background: rgba(11, 13, 34, .9); }
+.noel-pop__x:focus-visible, .noel-pop__pour button:focus-visible { outline: 2px solid var(--noel-or); outline-offset: 2px; }
+.noel-pop__kicker { margin: -.4rem 0 .8rem; font: 700 var(--step--2)/1.3 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--noel-or); }
+.noel-pop__titre { margin: 0 0 1rem; font: 400 clamp(1.7rem, 4.4vw, 2.4rem)/.96 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; text-wrap: balance; color: #fff; }
+.noel-pop__pour { display: inline-flex; margin: 0 0 1.2rem; padding: 3px; border-radius: var(--radius); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.noel-pop__pour button {
+  min-height: 36px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255, 255, 255, .72);
+  font: 700 11px/1 var(--f-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.noel-pop__pour button[aria-checked="true"] { background: #fff; color: var(--noel-nuit); }
+.noel-pop__offres { display: flex; gap: clamp(1.6rem, 5vw, 2.8rem); margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.noel-pop__offre { display: grid; gap: .4rem; }
+.noel-pop__duree { font: 700 var(--step--2)/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .66); }
+.noel-pop .noel-prix { font-size: clamp(2.7rem, 7vw, 3.6rem); }
+.noel-pop__offre:first-child .noel-prix { color: var(--noel-or); }
+.noel-pop__eco { font: 600 12px/1.3 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .62); }
+.noel-pop__go { width: 100%; }
+.noel-pop__inclus { margin: 0 0 .8rem; font: 600 var(--step--1)/1.4 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .78); }
+.noel-pop__pied { margin: .7rem 0 0; font: 500 12px/1.5 var(--f-ui, var(--f-body)); color: rgba(255, 255, 255, .56); }
+.noel-pop__pied a { color: #fff; text-decoration: underline 1px rgba(242, 178, 74, .5); text-underline-offset: 3px; }
+html.noel-pop-ouvert { overflow: hidden; }
+
+/* Téléphone : un panneau posé en bas, 40 % de la hauteur au plus, sans
+   image (la place va aux prix) ; il tient sans défiler sur 390 × 844. */
+@media (max-width: 767px) {
+  .noel-pop {
+    width: 100%;
+    max-width: none;
+    max-height: 40vh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .noel-pop[open] { animation-name: noel-pop-monte; }
+  .noel-pop__visuel { display: none; }
+  .noel-pop__boite { padding: 1rem 1rem calc(.9rem + env(safe-area-inset-bottom)); }
+  .noel-pop__x { top: .35rem; right: .35rem; background: transparent; }
+  .noel-pop__kicker { margin: 0 0 .5rem; padding-right: 2.6rem; letter-spacing: .18em; }
+  .noel-pop__titre { margin-bottom: .6rem; padding-right: 2rem; font-size: 1.3rem; }
+  .noel-pop__pour { margin-bottom: .7rem; }
+  .noel-pop__pour button { min-height: 32px; padding: 0 .8rem; }
+  .noel-pop__offres { margin-bottom: .7rem; gap: 1.4rem; }
+  .noel-pop .noel-prix { font-size: 2.3rem; }
+  .noel-pop__eco, .noel-pop__pied { display: none; }
+  .noel-pop__go { min-height: 50px; padding-inline: .8rem; }
+  .noel-pop__inclus { margin-bottom: .55rem; font-size: 12px; }
+}
+
+@keyframes noel-pop-entre { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes noel-pop-monte { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes noel-voile { from { opacity: 0; } to { opacity: 1; } }
+@keyframes noel-scintille { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-pop[open], .noel-pop[open]::backdrop, .noel-hero__etoile { animation: none; }
+  .noel-bandeau, .noel-bandeau__go, .btn.btn--noel { transition: none; }
+}
+
+/* ============ LES PIÈGES DE TOUS LES JOURS, OUVERTS PAR NOËL ===========
+   La barre de l'accueil, la note de /tarifs/, le bloc prix de
+   /premiere-seance/ : les deux offres de Noël passent devant, l'étudiant
+   et l'adulte suivent, dans la même grammaire que leurs voisins. */
+.trustbar__grid:has(.trustbar__item--noel) { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 860px) { .trustbar__grid:has(.trustbar__item--noel) { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .trustbar__grid:has(.trustbar__item--noel) { grid-template-columns: repeat(6, 1fr); } }
+.trustbar__item--noel { background: var(--noel-nuit); color: #fff; --bone: #fff; --steel: rgba(255, 255, 255, .7); }
+.trustbar__item--noel .trustbar__k { color: var(--noel-or); }
+.trustbar__item--noel:nth-child(2) .trustbar__k { color: #fff; }
+.trustbar__item--noel .trustbar__v { color: rgba(255, 255, 255, .74); }
+.trustbar__grid .trustbar__item--offre.trustbar__item--noel:hover { background: #151938; }
+.trustbar__item--noel .trustbar__k .noel-prix__vu s { font-size: .42em; }
+/* la note claire du haut de /tarifs/ : encre navy, or bruni, trait rouge */
+.tar-note__v--noel { color: var(--navy-600, #202048); }
+.tar-note__v--noel .noel-prix__vu s { color: var(--on-light-3, #6E7590); font-size: .3em; }
+.tar-note__v--noel + .tar-note__l { color: #9A6000; }
+.tar-note__v--noel:first-child { margin-top: 0; }
+.tar-note .tar-note__v:not(.tar-note__v--noel):first-of-type,
+.tar-note__l + .tar-note__v { margin-top: .9rem; }
+/* sur fond clair (la note de /tarifs/, le bloc prix de /premiere-seance/,
+   toute surface papier) : le prix reste à l'encre navy, le barré passe au
+   gris de lecture — l'or n'a pas le contraste sur blanc, le bronze l'a. */
+.tar-note .noel-prix__vu s,
+.prix-note .noel-prix__vu s,
+[data-surface="paper"] .noel-prix__vu s,
+[data-surface="soft"] .noel-prix__vu s { color: var(--on-light-3, #6E7590); }
+/* le duo de Noël posé en tête d'un bloc prix existant : une rangée, deux
+   prix, les étiquettes en Space Mono comme le reste du site */
+.noel-duo { padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
+.noel-duo__k { margin: 0 0 .9rem; font: 700 var(--step--2)/1.35 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: #9A6000; }
+.noel-duo__offres { display: flex; flex-wrap: wrap; gap: .8rem clamp(1.6rem, 4vw, 2.8rem); margin: 0; padding: 0; list-style: none; }
+.noel-duo__offre { display: grid; gap: .4rem; }
+.noel-duo__duree { font: 700 var(--step--2)/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--steel, #6E7590); }
+.noel-duo .noel-prix { font-size: clamp(2.6rem, 5vw, 3.6rem); color: var(--bone); }
+.noel-duo .noel-prix__vu s { color: var(--on-light-3, #6E7590); }
+.noel-duo__go { margin-top: 1.1rem; }
+@media (min-width: 1000px) {
+  .tar-note:has(.tar-note__v--noel) { top: 18%; }
+  .page-head--tar:has(.tar-note__v--noel) .tar-head__meta { max-width: calc(100% - 17rem); }
+}

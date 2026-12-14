@@ -123,10 +123,14 @@ test("les sections calculées du planning : présentes, et aucun prénom à côt
 test("les offres de tous les jours : l'étudiant puis l'adulte, au centime, sans prix barré", async () => {
   const O = "/offre", [a, b] = ["29", "2" + "59"];
   const retires = new RegExp(`${O}/${a}\\b|${O}/${b}\\b|${O}s-speciales|product=offre-(?:duo|saison)`);
+  /* Noël 2026 : seuls les vrais prix comptant (250 € et 150 €) peuvent être
+     barrés, à côté de 149 € et 99 €, et seulement jusqu’à NOEL_FIN. */
+  const { noelActif } = await import("../public/assets/js/noel.js");
   for (const route of Object.keys(pages)) {
     const html = await htmlOf(route);
     assert.doesNotMatch(html, retires, `${route} pointe encore vers une offre retirée`);
-    assert.doesNotMatch(html, /<s\b/, `${route} affiche un prix barré`);
+    const horsNoel = noelActif() ? html.replace(/<s>(?:250|150) €<\/s>/g, "") : html;
+    assert.doesNotMatch(horsNoel, /<s\b/, `${route} affiche un prix barré`);
   }
   const home = await htmlOf("/");
   const debut = home.indexOf('class="trustbar__grid"');

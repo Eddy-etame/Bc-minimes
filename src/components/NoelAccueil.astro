@@ -1,0 +1,22 @@
+---
+/* Noël dans le héros de l'accueil : pas une carte posée sur la vidéo, une
+   ligne de plus dans la typographie du héros — le chapô en Space Mono, les
+   prix dans l'Archivo du lettrage, le bouton du site en or. Visible sans
+   défiler sur téléphone, où il prend la place du bouton 44,99 € (resté
+   dans la barre du haut, et cité juste dessous). */
+import { noelActif, lienNoel, OFFRES_NOEL, BOUTON_NOEL, INCLUS, prixNoel } from "../../public/assets/js/noel.js";
+const actif = noelActif();
+---
+{actif && (
+  <div class="noel-hero" data-noel-seul>
+    <p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p>
+    <ul class="noel-hero__offres">
+      {OFFRES_NOEL.map((o) => (
+        <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
+      ))}
+    </ul>
+    <p class="noel-hero__inclus">{INCLUS}</p>
+    <a class="btn btn--lg btn--noel noel-hero__go" href={lienNoel("encart", "accueil")}><span>{BOUTON_NOEL}</span></a>
+    <p class="noel-hero__apres"><a href="/tarifs/">Sans engagement, dès 36,99 € les 4 semaines →</a></p>
+  </div>
+)}

@@ -49,7 +49,7 @@
           "Sans engagement"
         ],
         "cta": "Je m’inscris en étudiant",
-        "href": "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+        "href": "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
         "tag": "Étudiant",
         "highlight": true
       },
@@ -66,7 +66,7 @@
           "Sans engagement"
         ],
         "cta": "Je m’inscris · 44,99€",
-        "href": "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=bc-minimes",
+        "href": "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes",
         "tag": "Adulte",
         "highlight": true
       },
@@ -83,7 +83,7 @@
           "Réglé en une fois, à l’inscription"
         ],
         "cta": "Voir les formules comptant",
-        "href": "https://boutique.boxingcenter.fr/abonnements#comptant",
+        "href": "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes#comptant",
         "tag": "D’avance"
       },
       {
@@ -99,7 +99,7 @@
           "Compétiteurs encadrés par Mehdi"
         ],
         "cta": "J’inscris mon enfant",
-        "href": "https://boutique.boxingcenter.fr/abonnements"
+        "href": "https://boutique.boxingcenter.fr/abonnements?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes"
       },
       {
         "key": "essai",
@@ -113,7 +113,7 @@
           "Sans engagement, sans dossier — tu viens, tu testes, tu décides"
         ],
         "cta": "Je viens essayer · 10€",
-        "href": "https://boutique.boxingcenter.fr/seance-essai"
+        "href": "https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes"
       }
     ]
   },

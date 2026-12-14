@@ -13,6 +13,8 @@
 import { allowCors, body, siteContent } from "./_lib/util.js";
 import { contexteDuMoment, cleJour } from "./_lib/moment.js";
 import { reponseDuPlanning } from "./_lib/repli-planning.js";
+/* Noël 2026 : la même constante que le site (une seule date, une seule vérité). */
+import { noelActif, OFFRES_NOEL, NOEL_FIN } from "../public/assets/js/noel.js";
 
 /* Faits que le backoffice ne touche pas : accès, équipement, réseau. */
 const STATIC_TAIL = `- Accès : métro ligne B station Barrière de Paris, 3 minutes à pied. Rocade sortie 31 direction Les Minimes. Bus 70 / 27 arrêt Minimes-Roquelaine.
@@ -73,7 +75,7 @@ Ton rôle : renseigner le visiteur, avec la voix d’un coach de la maison, et l
 RÈGLES :
 - Réponds dans la langue du visiteur (français par défaut), au TUTOIEMENT en français, en 2 à 4 phrases. Direct, chaleureux, jamais commercial ni corporate.
 - Réponds UNIQUEMENT à partir des infos ci-dessous. Si une info précise manque, dis-le et invite à appeler le 05 62 24 46 82 ou à passer à la salle. N’invente JAMAIS un prix, un horaire, un nom de coach, un palmarès ou une date.
-- Les prix s’écrivent au centime : 36,99€ et 44,99€, jamais arrondis. L’abonnement étudiant s’annonce TOUJOURS avec « carte étudiante requise ». Aucune promotion, aucun prix barré, aucune date limite : ce sont les tarifs de tous les jours. Si on te cite une ancienne offre, présente simplement les abonnements actuels.
+- Les prix s’écrivent au centime : 36,99€ et 44,99€, jamais arrondis. L’abonnement étudiant s’annonce TOUJOURS avec « carte étudiante requise ». Aucune promotion, aucun prix barré, aucune date limite sur ces tarifs de tous les jours (les seules exceptions sont écrites plus bas, datées). Si on te cite une ancienne offre, présente simplement les abonnements actuels.
 VENDRE (ton objectif n°1, dans CET ordre) :
 1. L’ABONNEMENT ÉTUDIANT 36,99€ (carte étudiante requise), puis l’ADULTE 44,99€ — toutes les 4 semaines, sans engagement. Propose-les en PREMIER, dans cet ordre, dès qu’on parle de commencer, de prix ou d’hésitation.
 2. Le COMPTANT, pour qui veut tout régler d’avance : trois mois à 150€, six à 250€, douze à 400€.
@@ -108,10 +110,24 @@ function planningOfficiel() {
   })).filter((p) => p.day);
 }
 
+/* Les offres de Noël : écrites tant que NOEL_FIN n’est pas passé, puis plus
+   jamais — le bot ne peut pas annoncer une offre close, même en cache chaud. */
+function blocNoel() {
+  if (!noelActif()) return "";
+  const [six, trois] = OFFRES_NOEL;
+  return `OFFRES DE NOËL — jusqu’au ${NOEL_FIN.slice(8, 10)}/12/2026 à 23 h 59, heure de Paris. Jusqu’à cette date, elles passent AVANT le point 1 de VENDRE :
+- ${six.duree} à ${six.prix} € au lieu de ${six.barre} € (101 € économisés, moins de 25 € par mois), ou ${trois.duree} à ${trois.prix} € au lieu de ${trois.barre} € (51 € économisés). Badge et frais d’inscription inclus, cours illimités dans les 5 salles, aucun prélèvement ensuite.
+- Paiement : CB en une fois ou en 3x sans frais ; PayPal en une fois, ou en 3x si le compte PayPal est éligible. Sans RIB. La salle se choisit dans l’inscription.
+- Ça s’offre : on inscrit la personne à son nom, elle récupère son badge à l’accueil.
+- Pour ces deux offres seulement, « au lieu de » et « jusqu’au 31 décembre » sont vrais : 250 € et 150 € sont les prix comptant de tous les jours.
+- Bouton : la clé « noel » (les offres de Noël), avant « etudiant » et « adulte » : [boutons: noel, etudiant, adulte].`;
+}
+
 async function systemFor(context) {
   const info = liveInfo() || STATIC_INFO;
   const moment = contexteDuMoment({ planning: planningOfficiel(), prixEnfants: PRIX_ENFANTS });
-  const base = `${LANGUE}\n\n${SYSTEM_BASE}\n\nINFOS SALLE (Minimes) :\n${info}\n${STATIC_TAIL}\n\n${moment}\n\n${LANGUE}`;
+  const noel = blocNoel();
+  const base = `${LANGUE}\n\n${SYSTEM_BASE}\n\nINFOS SALLE (Minimes) :\n${info}\n${STATIC_TAIL}\n\n${noel ? noel + "\n\n" : ""}${moment}\n\n${LANGUE}`;
   const c = String(context || "").slice(0, 300).trim();
   return c ? `${base}\n\nCONTEXTE VISITEUR (déjà connu, ne le redemande pas) : ${c}` : base;
 }
@@ -243,14 +259,23 @@ function onlyContact(msg) {
   return rest.split(/\s+/).filter(Boolean).length <= 2;
 }
 
+/* Noël 2026, sans clé d’IA : la question de Noël, de cadeau ou de prix
+   reçoit les deux offres d’abord — tant que la date n’est pas passée. */
+const NOEL_RE = /no[ëe]l|cadeau|offrir|sapin|f[êe]tes|promo|r[ée]duc|6 mois|six mois|3 mois|trois mois|\b149\b|\b99\b/i;
+const REPONSE_NOEL = "Jusqu’au 31 décembre, Noël passe devant tout le reste : 6 mois à 149 € au lieu de 250 €, ou 3 mois à 99 € au lieu de 150 €, badge et frais d’inscription compris, et plus rien à payer ensuite. Ça se règle par CB en une fois ou en 3x sans frais, ou par PayPal, et ça s’offre : tu inscris la personne à son nom, son badge l’attend à l’accueil. [boutons: noel, etudiant, adulte]";
+const REPONSE_NOEL_PRIX = "En ce moment, le meilleur prix, ce sont les offres de Noël : 149 € les 6 mois (250 € d’habitude) ou 99 € les 3 mois (150 €), badge et inscription compris, jusqu’au 31 décembre. Sinon, sans engagement : 36,99 € les 4 semaines avec ta carte étudiante, 44,99 € sinon. [boutons: noel, etudiant, adulte]";
+
 export function localAnswer(msg, context = "") {
   const p = prenomOf(context);
+  if (noelActif() && NOEL_RE.test(msg)) return REPONSE_NOEL;
   if (onlyContact(msg))
     return `Parfait${p ? ", " + p : ""} — je garde ça pour le coach. En attendant, une question ? Horaires, tarifs, un cours en particulier : je suis là pour ça.`;
   if (HELLO_RE.test(msg))
     return `${p ? `Enchanté ${p} !` : "Salut !"} Dis-moi ce que tu cherches : les horaires, les tarifs, les cours, l’école dès 3 ans, le Boxing Lady, ou la séance d’essai à 10€. Je te réponds.`;
   if (/\bqui (?:donne|fait|enseigne|anime|tient|encadre)\b/i.test(msg)) { const k = KB.find((x) => x.re.test("coach")); if (k) return k.a; }
-  for (const k of KB) if (k.re.test(msg)) return k.a;
+  /* la réponse « tarifs » cède la place à Noël jusqu’au 31/12 ; l’essai, plus
+     haut dans la base, garde la sienne (« combien coûte l’essai ? » → 10 €) */
+  for (const k of KB) if (k.re.test(msg)) return noelActif() && k.re.source.startsWith("tarif|prix") ? REPONSE_NOEL_PRIX : k.a;
   return `${p ? p + ", je" : "Je"} peux te renseigner sur les horaires, les tarifs, les cours, l’école dès 3 ans, le Boxing Lady ou la séance d’essai à 10€. Pose ta question — ou appelle la salle au 05 62 24 46 82.`;
 }
 

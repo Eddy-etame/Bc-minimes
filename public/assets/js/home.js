@@ -1,11 +1,12 @@
 /* =====================================================================
    MINIMES · home.js (v2) — kinetic accueil
    ===================================================================== */
-import { STATS, VALUES, AUDIENCES, TARIFS } from "./data-accueil.js?v=b58";
-import { prixGrand } from "./data.js?v=b58";
-import { DISCIPLINES } from "./data-disciplines.js?v=b58";
-import { initHero } from "./hero.js?v=b58";
-import { initRounds } from "./rounds.js?v=b58";
+import { STATS, VALUES, AUDIENCES, TARIFS } from "./data-accueil.js?v=b59";
+import { prixGrand } from "./data.js?v=b59";
+import { cartesNoel, prixNoel, lienNoel, BOUTON_NOEL } from "./noel.js?v=b59";
+import { DISCIPLINES } from "./data-disciplines.js?v=b59";
+import { initHero } from "./hero.js?v=b59";
+import { initRounds } from "./rounds.js?v=b59";
 
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
@@ -120,7 +121,16 @@ function whoForScroll() {
 }
 function renderTarifs() {
   if (!$("#tarifs")) return;
-  $("#tarifs").innerHTML = TARIFS.map(
+  /* Noël 2026 : les deux offres de Noël d’abord, l’étudiant et l’adulte ensuite. */
+  const noel = cartesNoel().map((c) => `<article class="tarif tarif--hot tarif--noel">
+      <span class="tarif__badge">Noël</span>
+      <h3 class="tarif__name">${c.nom}</h3>
+      <div class="tarif__price">${prixNoel(c)}</div>
+      <p class="tarif__feature">${c.accroche}</p>
+      <ul class="tarif__items">${c.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+      <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "accueil-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
+    </article>`).join("");
+  $("#tarifs").innerHTML = noel + TARIFS.map(
     (t) => `<article class="tarif ${t.highlight ? "tarif--hot" : ""}">
       ${t.badge ? `<span class="tarif__badge">${t.badge}</span>` : ""}
       <h3 class="tarif__name">${t.name}</h3>

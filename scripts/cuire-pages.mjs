@@ -41,6 +41,8 @@ const { PLANNING, PLANNING_DAYS } = await import(url("data-planning.js"));
 const { DISCIPLINES } = await import(url("data-disciplines.js"));
 const { TIMELINE, SPECS, CLUB_QUESTIONS } = await import(url("data-club.js"));
 const { GALLERY } = await import(url("data-galerie.js"));
+/* Noël 2026 : la cuisson suit la même règle que la page — rien après NOEL_FIN. */
+const { cartesNoel, lienNoel, BOUTON_NOEL } = await import(url("noel.js"));
 
 const e = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -93,7 +95,10 @@ const plGrid = PLANNING_DAYS.map((j) => {
 
 /* /tarifs — les offres, les questions d'argent, les avis. Les MÊMES cartes
    que tarifs.js peint ensuite (PROMOS) : le comptant et l'essai compris. */
-const offers = PROMOS.cards.map(
+const offersNoel = cartesNoel().map(
+  (c) => `<article><h3>${e(c.nom)}</h3><p><b>${c.prix} €</b> au lieu de ${c.barre} € — ${e(c.eco)}</p><p>${e(c.accroche)}</p>${ul(c.items)}<p><a href="${e(lienNoel("piege", "tarifs-" + c.cle))}">${e(BOUTON_NOEL)}</a></p></article>`
+).join("");
+const offers = offersNoel + PROMOS.cards.map(
   (t) =>
     `<article><h3>${e(t.name)}</h3><p><b>${e(t.price)}</b>${t.unit ? ` ${e(t.unit)}` : ""}${t.period ? ` ${e(t.period)}` : ""}</p>${
       t.feature ? `<p>${e(t.feature)}</p>` : ""

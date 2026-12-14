@@ -16,7 +16,8 @@
    le fil, respect de prefers-reduced-motion (l’animation d’ouverture est
    coupée en CSS, la frappe simulée est raccourcie ici).
    ===================================================================== */
-import { SALLE, NETWORK } from "./data.js?v=b58";
+import { SALLE, NETWORK } from "./data.js?v=b59";
+import { noelActif, lienNoel } from "./noel.js?v=b59";
 
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
 /* numéro FR : +33 ou 0, puis 9 chiffres groupés librement */
@@ -34,6 +35,8 @@ const LOGO = "/assets/img/logo.png";
 const SALLES = [SALLE.short, ...NETWORK.map((n) => n.name)];
 
 const QUICKS = [
+  /* Noël 2026 : la question des offres passe en tête jusqu’au 31/12, puis s’efface seule. */
+  ...(noelActif() ? [{ label: "Offres de Noël", q: "Quelles sont les offres de Noël ?" }] : []),
   { label: "Les abonnements", q: "Quels sont les tarifs ?" },
   { label: "Essai 10€", q: "Comment se passe la séance d’essai ?" },
   { label: "Horaires", q: "Quels sont les horaires ?" },
@@ -87,7 +90,11 @@ function offlineAnswer() {
    « #comptant?utm_source=… » enverrait l’ancre au diable : la boutique
    ouvrirait le haut de la page des abonnements, pas la bonne section, et
    personne ne verrait le défaut avant de compter les ventes perdues. */
-const UTM = "utm_source=chatbot&utm_medium=bouton&utm_campaign=bc-minimes";
+/* Jusqu’au 31/12/2026, tout lien vers la boutique porte la campagne noel-2026 ;
+   bc-minimes passe dans utm_content pour que l’origine reste lisible. */
+const UTM = noelActif()
+  ? "utm_source=chatbot&utm_medium=bouton&utm_campaign=noel-2026&utm_content=bc-minimes"
+  : "utm_source=chatbot&utm_medium=bouton&utm_campaign=bc-minimes";
 function marque(url) {
   const i = url.indexOf("#");
   const base = i === -1 ? url : url.slice(0, i);
@@ -99,6 +106,7 @@ function marque(url) {
    clés fermées (un lien halluciné est impossible), boutique box-plus +
    pages internes de CE site, « rappel » reste une action du chat. */
 const ACTIONS = {
+  noel:        { label: "Offres de Noël · 149€ ou 99€", href: lienNoel("assistant") },
   etudiant:    { label: "Étudiant · 36,99€", href: marque("https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1") },
   adulte:      { label: "Adulte · 44,99€", href: marque("https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1") },
   comptant:    { label: "Régler d’avance · dès 150€", href: marque("https://boutique.boxingcenter.fr/abonnements#comptant") },
@@ -195,7 +203,7 @@ export function initChatbot() {
     if (dejaLa) return resolu();
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/assets/css/chatbot.css?v=b58";
+    l.href = "/assets/css/chatbot.css?v=b59";
     l.setAttribute("data-bcm-chat-css", "");
     /* résolu dans les deux cas : une feuille manquante ne doit jamais
        retenir le panneau prisonnier — mieux vaut brut que rien. */
@@ -427,9 +435,12 @@ export function initChatbot() {
         "/contact/": ["Bonjour \u{1F44B} Vous cherchez \u00e0 nous joindre.", "05 62 24 46 82 \u2014 ou laissez-moi votre num\u00e9ro, un coach rappelle dans la journ\u00e9e."],
       };
       const _page = location.pathname.replace(/index\.html$/, "");
-      const [_b, _s] = ACCUEILS[_page] || ["Bonjour \u{1F44B} Ici l’assistant du Boxing Center Minimes.", "Horaires, cours, tarifs — posez votre question, je vous réponds."];
+      let [_b, _s] = ACCUEILS[_page] || ["Bonjour \u{1F44B} Ici l’assistant du Boxing Center Minimes.", "Horaires, cours, tarifs — posez votre question, je vous réponds."];
+      /* Noël 2026 : sur les tarifs, la deuxième bulle dit l’offre du moment, et
+         le bouton de Noël passe devant l’étudiant et l’adulte (l’essai attend). */
+      if (noelActif() && _page === "/tarifs/") _s = "Jusqu’au 31 décembre, Noël passe devant : 6 mois à 149 € au lieu de 250 €, ou 3 mois à 99 €, badge compris. Je vous aide à choisir ?";
       await botSay(_b, 450);
-      await botSay(_s, 620, resolveActions(["etudiant", "adulte", "essai"]));
+      await botSay(_s, 620, resolveActions(noelActif() ? ["noel", "etudiant", "adulte"] : ["etudiant", "adulte", "essai"]));
       /* Le prenom en TROISIEME bulle, apres deux messages qui ont deja
          rendu service : ce n'est plus une exigence, c'est une conversation
          qui commence. Au vouvoiement, comme les deux bulles au-dessus —
