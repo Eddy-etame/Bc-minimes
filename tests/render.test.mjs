@@ -17,6 +17,9 @@ const pages = {
   "/tarifs/": "tarifs/index.html",
   "/contact/": "contact/index.html",
   "/mentions-legales/": "mentions-legales/index.html",
+  /* ajoutée au plan du site le 30/11 avec la page : sans elle, le test des
+     images du plan tombait sur une route inconnue */
+  "/partenaires/": "partenaires/index.html",
 };
 
 const htmlOf = (route) => readFile(dist(pages[route]), "utf8");
