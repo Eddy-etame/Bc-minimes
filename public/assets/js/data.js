@@ -202,7 +202,8 @@ export const NAV = [
   /* Le levier de conversion : la page se glisse AVANT les tarifs — on
      rassure d’abord, on chiffre ensuite. Le libellé reprend le mot du
      visiteur (« c’est ma première fois »), pas le nom de l’URL. */
-  { href: "/premiere-seance/", label: "Première fois" },
+  /* 15/12 (Eddy) : la barre était saturée — « Première fois » passe au menu et au pied de page */
+  { href: "/premiere-seance/", label: "Première fois", top: false },
   { href: "/tarifs/", label: "Tarifs" },
   { href: "/contact/", label: "Contact" },
 ];

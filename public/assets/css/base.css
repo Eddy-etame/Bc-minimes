@@ -456,7 +456,9 @@ html.is-menu-open .nav { opacity: 0; visibility: hidden; pointer-events: none; t
   .nav__salle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* 1240 et non 1100 : à 1100 les libellés se chevauchaient avec la marque. */
-@media (min-width: 1240px){ .nav__links { display: flex; } .nav__cta { display: inline-flex; } }
+@media (min-width: 1240px){ .nav__links { display: flex; } .nav__cta { display: inline-flex; }
+  /* la barre montre tout ce qui compte ; le menu n'apporte que Le club, Galerie et Première fois, déjà au pied de page (Eddy, 15/12) */
+  .nav__right .burger { display: none; } }
 
 /* Burger → animated, becomes X */
 .burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 46px; height: 46px; padding: 0 8px; border: 2px solid var(--line); border-radius: 50%; transition: border-color .3s, background .3s; }
