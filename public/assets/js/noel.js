@@ -62,8 +62,8 @@ export function joursRestants(t = Date.now()) {
 export function compte(t = Date.now()) {
   const n = joursRestants(t);
   if (n <= 0) return { court: "dernier jour", long: "Dernier jour : l’offre s’arrête ce soir à minuit" };
-  /* le 14 décembre, il reste 18 jours en comptant aujourd'hui */
-  return { court: `J-${n}`, long: `Plus que ${n + 1} jours pour en profiter` };
+  /* même base que « J-16 » et que la pendule : le 15 au soir, « 16 jours », pas 17 */
+  return { court: `J-${n}`, long: n === 1 ? "Plus qu’un jour : demain soir, minuit" : `Plus que ${n} jours pour en profiter` };
 }
 
 /* Pages où rien ne s'ouvre tout seul : on y vient chercher une adresse,
