@@ -4,7 +4,7 @@
    prix dans l'Archivo du lettrage, le bouton du site en or. Visible sans
    défiler sur téléphone, où il prend la place du bouton 44,99 € (resté
    dans la barre du haut, et cité juste dessous). */
-import { noelActif, lienNoel, OFFRES_NOEL, BOUTON_NOEL, INCLUS, prixNoel } from "../../public/assets/js/noel.js";
+import { noelActif, lienNoel, OFFRES_NOEL, BOUTON_NOEL, INCLUS, prixNoel, ecoNoel } from "../../public/assets/js/noel.js";
 const actif = noelActif();
 ---
 {actif && (
@@ -12,12 +12,11 @@ const actif = noelActif();
     <p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p>
     <ul class="noel-hero__offres">
       {OFFRES_NOEL.map((o) => (
-        <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
+        <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /><Fragment set:html={ecoNoel(o)} /></li>
       ))}
     </ul>
     <p class="noel-chrono" data-noel-chrono><span class="noel-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p>
     <p class="noel-hero__inclus">{INCLUS}<span class="noel-hero__3x"> · en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></span></p>
     <a class="btn btn--lg btn--noel noel-hero__go" href={lienNoel("encart", "accueil")}><span>{BOUTON_NOEL}</span></a>
-    <p class="noel-hero__apres"><a href="/tarifs/">Sans engagement, dès 36,99 € les 4 semaines →</a></p>
   </div>
 )}

@@ -44,7 +44,7 @@ const graphe = JSON.stringify({ "@context": "https://schema.org", "@graph": OFFR
    pochoir — le mode « Pochoir » du héros — tombent sur tout le site ; sous la
    barre, les trois cordes du ring du berceau, enrubannées rouge et blanc
    comme un sucre d'orge, nouées d'or aux poteaux. */
-const saison = `window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"pochoir",zone:".hero",couleurs:["#ffffff","#ffffff","#f2b24a","#e8001c"],opacite:.6,nombre:innerWidth<760?28:46,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".bm-cordes"))return;var c=document.createElement("div");c.className="bm-cordes";c.setAttribute("aria-hidden","true");c.innerHTML="<i></i><i></i><i></i>";n.appendChild(c)}};`;
+const saison = `window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"neige",zone:".hero",opacite:.95,nombre:innerWidth<760?70:130,z:7990};`;
 ---
 {actif && (
   <>

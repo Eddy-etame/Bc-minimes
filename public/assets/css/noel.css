@@ -424,20 +424,6 @@ html.noel-pop-ouvert { overflow: hidden; }
 /* =====================================================================
    LA SAISON (15/12) — public/assets/js/noel-saison.js
    ===================================================================== */
-/* les trois cordes du ring, enrubannées rouge et blanc, nouées d'or : elles
-   tournent lentement, comme une corde qu'on vient d'enrouler */
-.bm-cordes { position: absolute; left: 0; right: 0; bottom: -15px; height: 15px; display: grid; gap: 3px; padding: 0; pointer-events: none; }
-.bm-cordes i { display: block; height: 3px; border-radius: 2px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 172px, #f2b24a 172px 180px),
-    repeating-linear-gradient(-55deg, #e8001c 0 5px, #fff 5px 10px);
-  box-shadow: 0 1px 2px rgba(0,0,0,.45);
-  animation: bmCorde 6s linear infinite; }
-.bm-cordes i:nth-child(2) { animation-duration: 7.5s; opacity: .92; }
-.bm-cordes i:nth-child(3) { animation-duration: 9s; opacity: .84; }
-@keyframes bmCorde { to { background-position: 0 0, 120px 0; } }
-html.is-menu-open .bm-cordes { display: none; }
-@media (prefers-reduced-motion: reduce) { .bm-cordes i { animation: none; } }
 
 /* le chrono du dernier round : la pendule de ring, LED rouge */
 .noel-chrono { margin: .35rem 0 .15rem; display: inline-flex; align-items: baseline; gap: .1rem; padding: .45rem .7rem .4rem;
@@ -465,32 +451,61 @@ html:not([data-noel]) .noel-chrono { display: none; }
   .noel-chrono__l { font-size: .56rem; margin-right: .4rem; }
 }
 
+
 /* =====================================================================
-   LA CLOCHE DU DERNIER ROUND (accueil) — pendue aux cordes du ring
+   SAISON SEULE, COULEURS DE NOËL (retour d'Eddy, 15/12)
+   La barre et le héros ne vendent que Noël ; « Je m’inscris · 44,99 € »
+   revient seul à minuit le 31 (caché, pas retiré). Vert sapin, rouge de
+   Noël et or — plus le marine du site ; l'économie en tampon rouge.
    ===================================================================== */
-.bm-cloche { position: absolute; right: 17%; top: 106px; z-index: 6; width: 76px; padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; justify-items: center; transform-origin: 50% 0; animation: bmBalance 5.5s ease-in-out infinite; }
-.bm-cloche__fil { width: 3px; height: 34px; border-radius: 2px;
-  background: repeating-linear-gradient(180deg, #e8001c 0 5px, #fff 5px 10px); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
-.bm-cloche__svg { width: 76px; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(242,178,74,.25)); margin-top: -4px; }
-.bm-cloche__bulle { margin-top: .35rem; font: 700 .62rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
-  color: #17120a; background: #f2b24a; padding: .32rem .5rem; border-radius: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-.bm-cloche:hover .bm-cloche__svg, .bm-cloche:focus-visible .bm-cloche__svg { filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(242,178,74,.6)); }
-.bm-cloche:focus-visible { outline: 2px solid #f2b24a; outline-offset: 4px; border-radius: 8px; }
-/* au repos, elle se balance à peine ; frappée, elle part et revient */
-@keyframes bmBalance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-.bm-cloche.is-frappe { animation: bmFrappe .9s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes bmFrappe { 0% { transform: rotate(0); } 15% { transform: rotate(18deg); } 35% { transform: rotate(-13deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
-.bm-cloche.is-frappe .bm-cloche__battant { animation: bmBattant .9s ease-out; }
-@keyframes bmBattant { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } }
-.bm-cloche.is-gong .bm-cloche__bulle { background: #e8001c; color: #fff; transform: scale(1.12); }
-.bm-cloche.is-pret .bm-cloche__bulle { background: #fff; }
-@media (prefers-reduced-motion: reduce) { .bm-cloche, .bm-cloche.is-frappe, .bm-cloche.is-frappe .bm-cloche__battant { animation: none; } }
+html[data-noel] .hero__cta { display: none !important; }
+
+/* la pilule de la barre */
+.noel-pilule { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .45rem .9rem; border-radius: 999px;
+  background: linear-gradient(135deg, #ff2a3d, var(--noel-rouge) 50%, #a3000f); color: #fff; border: 1px solid rgba(255,210,127,.65);
+  box-shadow: 0 10px 26px rgba(232,0,28,.3); white-space: nowrap; font: 600 .8rem/1 var(--f-body, system-ui); }
+.noel-pilule b { font: 400 1.25rem/1 var(--f-display); color: var(--noel-or-clair); letter-spacing: -.01em; }
+.noel-pilule em { font-style: normal; font-weight: 800; font-size: .7rem; color: var(--noel-rouge); background: #fff; padding: .25rem .4rem .2rem; border-radius: 999px; }
+.noel-pilule:hover { filter: brightness(1.08); }
+@media (max-width: 760px) { .noel-pilule__k { display: none; } .noel-pilule { padding-inline: .75rem; gap: .35rem; } }
+
+/* le tampon d'économie */
+.noel-eco { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .55rem; margin-top: .45rem; }
+.noel-eco b { font: 400 1.05rem/1 var(--f-display); letter-spacing: .02em; color: #fff; background: var(--noel-rouge); padding: .32rem .55rem .26rem; border-radius: 4px;
+  transform: rotate(-3deg); box-shadow: 0 6px 16px rgba(232,0,28,.4); }
+.noel-eco i { font-style: italic; font-weight: 500; font-size: .86rem; color: var(--noel-or-clair); }
+
+/* l'encart du héros devient une carte de Noël : vert sapin, liseré d'or, ruban rouge */
+html[data-noel] .noel-hero { padding: 1.15rem 1.35rem 1.25rem; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(155deg, rgba(16,84,54,.95) 0%, rgba(7,44,29,.97) 58%, rgba(92,5,16,.95) 100%);
+  box-shadow: 0 0 0 1px rgba(242,178,74,.6) inset, 0 26px 60px rgba(0,0,0,.5); }
+html[data-noel] .noel-hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: repeating-linear-gradient(90deg, var(--noel-rouge) 0 18px, #fff 18px 24px, var(--noel-rouge) 24px 42px, var(--noel-or) 42px 46px); }
+html[data-noel] .noel-hero .noel-prix__vu b { color: var(--noel-or-clair); text-shadow: 0 4px 22px rgba(242,178,74,.35); }
+html[data-noel] .noel-hero .noel-prix { font-size: clamp(2.7rem, 3.7vw, 3.9rem); }
+/* deux offres côte à côte dans la carte : chacune garde sa moitié, rien ne déborde */
+html[data-noel] .noel-hero__offres { gap: 1.2rem; }
+html[data-noel] .noel-hero__offre { flex: 1 1 0; min-width: 0; }
+html[data-noel] .noel-hero .noel-prix__vu { flex-wrap: wrap; }
+
+/* le pop-up : l'image en grand en haut, la boîte en vert sapin */
+.noel-pop__boite { background: linear-gradient(160deg, #0f5135 0%, #072b1d 60%, #4d0410 100%); }
+.noel-pop .noel-prix { font-size: clamp(3.2rem, 6vw, 4.4rem); }
+.noel-pop .noel-prix__vu b { color: var(--noel-or-clair); }
+.noel-pop .noel-eco b { font-size: 1.3rem; }
+.noel-pop .noel-eco i { font-size: .95rem; }
+.noel-pop__inclus { font-weight: 700; color: #fff; }
+.noel-pop__inclus::before { content: "✓ "; color: var(--noel-or); }
 @media (max-width: 760px) {
-  .bm-cloche { right: auto; left: 14px; width: 52px; }
-  .bm-cloche__svg { width: 52px; }
-  .bm-cloche__fil { height: 18px; }
-  .bm-cloche__bulle { font-size: .52rem; padding: .25rem .38rem; }
+  /* au téléphone, la carte tient sous le lettrage : la pendule reste dans le bandeau (« J-16 » dans la carte) */
+  html[data-noel] .noel-hero .noel-chrono { display: none; }
+  html[data-noel] .noel-hero .noel-hero__go, html[data-noel] .noel-hero .btn { min-height: 46px; padding-block: .55rem; font-size: .85rem; }
+  html[data-noel] .noel-hero { padding: .65rem .85rem .75rem; }
+  html[data-noel] .noel-hero .noel-eco { margin-top: .3rem; }
+  html[data-noel] .noel-hero__inclus, html[data-noel] .noel-hero .noel-hero__k { margin-block: .25rem; }
+  html[data-noel] .noel-hero .noel-prix { font-size: 2.25rem; }
+  .noel-eco i { display: none; }
+  .noel-eco b { font-size: .85rem; }
+  .noel-pop .noel-prix { font-size: 2.5rem; }
+  .noel-pop .noel-eco b { font-size: .95rem; }
 }
-/* téléphone : la cloche seule — son étiquette touchait le B de BOXING */
-@media (max-width: 760px) { .bm-cloche__bulle { display: none; } }

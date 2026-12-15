@@ -6,7 +6,7 @@
 import { NAV, LINKS, SALLE, MEDIA, CTA, CTA_HREF, NETWORK, PROMOS, prixVisuel } from "./data.js?v=b59";
 /* Noël 2026 : la roulette, la barre et le menu lisent leurs offres de Noël
    ici ; après le 31/12 à 23 h 59, ces fonctions rendent le site d'avant. */
-import { offresRoulette, boutonNav, monterNoel } from "./noel.js?v=b59";
+import { offresRoulette, boutonNav, monterNoel, noelActif } from "./noel.js?v=b59";
 /* L’assistant : il promeut la pastille `.chatbot` (qui reste un lien tel:
    dans le HTML) en vraie conversation. Voir armChatbot() plus bas — le
    module ne descend QU’À l’intention de parler, jamais au premier rendu. */
@@ -39,7 +39,7 @@ function mountNav() {
   const path = currentPath();
   const links = NAV.filter((n) => n.top !== false).map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.label}</a>`
-  ).join("") + boutonNav("barre");
+  ).join("") + (noelActif() ? "" : boutonNav("barre"));
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav">
       <a class="nav__brand" href="/" aria-label="Boxing Center Minimes — accueil">
@@ -52,7 +52,7 @@ function mountNav() {
           ${extLink(LINKS.groupe, "Le groupe")}
           ${extLink(LINKS.boutique, "Boutique")}
         </div>
-        <a class="btn btn--primary nav__cta" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.chrome}</span></a>
+        ${noelActif() ? boutonNav("cta") : `<a class="btn btn--primary nav__cta" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.chrome}</span></a>`}
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </nav>`;
@@ -73,7 +73,7 @@ function mountNav() {
       <nav class="menu__nav">${menuLinks}</nav>
       <div class="menu__foot">
         ${boutonNav("menu")}
-        <a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>
+        ${noelActif() ? "" : `<a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>`}
         <a class="btn btn--ghost" data-magnetic href="${CTA_HREF.second}"><span>${CTA.second}</span></a>
         <div style="display:flex;gap:1.4rem;flex-wrap:wrap">
           ${extLink(LINKS.groupe, "Le groupe")}
@@ -734,7 +734,7 @@ function mountActionBar() {
   const bar = document.createElement("div");
   bar.className = "actionbar";
   bar.innerHTML = `
-    <a class="btn btn--primary" href="${CTA_HREF.primary}"><span>${CTA.chrome}</span></a>
+    ${noelActif() ? boutonNav("action") : `<a class="btn btn--primary" href="${CTA_HREF.primary}"><span>${CTA.chrome}</span></a>`}
     <button class="actionbar__chat" type="button" aria-label="Ouvrir l’assistant du club">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.4 9.4 0 0 1-4-.9L3 21l1.7-4.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
     </button>
