@@ -239,6 +239,32 @@ export function boutonNav(ou) {
     : `<a class="nav__noel" href="${lienNoel("nav", "barre")}" aria-label="Offres de Noël"><span class="noel-nav__etoile" aria-hidden="true">★</span>Noël</a>`;
 }
 
+/* LA GARANTIE DU LETTRAGE (Eddy, 15/12, capture) : la carte de Noël allonge le
+   texte du héros ; sur un téléphone court, « BOXING CENTER MINIMES » passait
+   sous « Club de boxe à Toulouse ». On mesure, à chaque taille : le lettrage
+   se cale entre la barre et le texte, et rapetisse s'il n'y tient pas. */
+function caleLettrage() {
+  const knock = document.querySelector(".hero-a__knock");
+  const mot = knock && knock.querySelector(".hero__word");
+  const texte = document.querySelector(".hero__kicker");
+  const barre = document.querySelector(".nav");
+  if (!knock || !mot || !texte) return;
+  mot.style.scale = ""; mot.style.translate = "";
+  /* le haut du texte SANS ses animations d'entrée (elles le décalent de 26 px pendant 2 s) */
+  let haut0 = 0;
+  for (let e = texte; e; e = e.offsetParent) haut0 += e.offsetTop;
+  const m = mot.getBoundingClientRect();
+  const haut = (barre ? barre.getBoundingClientRect().bottom : 0) + 10, bas = haut0 - scrollY - 14;
+  if (m.bottom <= bas && m.top >= haut) return;
+  /* le placement du lettrage change selon l'écran (centré au bureau, calé au tiers au téléphone) :
+     on ne touche pas à sa mise en page, on le déplace et on le réduit par-dessus (translate, scale) */
+  const k = Math.min(1, (bas - haut) / m.height);
+  if (k < 1) mot.style.scale = String(Math.max(0.5, k));
+  const m2 = mot.getBoundingClientRect();
+  const dy = m2.bottom > bas ? bas - m2.bottom : m2.top < haut ? haut - m2.top : 0;
+  if (dy) mot.style.translate = "0 " + Math.round(dy) + "px";
+}
+
 /** Point d'entrée, appelé par site.js une fois la roulette posée. */
 
 export function monterNoel({ roulette } = {}) {
@@ -247,6 +273,21 @@ export function monterNoel({ roulette } = {}) {
     return;
   }
   armerPanneau(roulette);
+  caleLettrage();
+  addEventListener("resize", caleLettrage);
+  addEventListener("load", () => { caleLettrage(); setTimeout(caleLettrage, 2600); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(caleLettrage);
+  const inner = document.querySelector(".hero__inner");
+  if (inner && "ResizeObserver" in window) new ResizeObserver(caleLettrage).observe(inner);
+  /* une offre à la fois sous les yeux : la roue flottante cède la place tant que la carte de Noël du héros est à l'écran
+     (sur un petit téléphone, elle couvrait son bouton) */
+  const carte = document.querySelector(".noel-hero");
+  if (carte && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => {
+      /* un drapeau sur <html> : la roue peut se monter APRÈS ce premier constat, la règle la rattrape */
+      document.documentElement.toggleAttribute("data-noel-carte-vue", es.some((e) => e.isIntersecting));
+    }, { threshold: 0.2 }).observe(carte);
+  }
   /* la nuit tombe sur le 31 pendant que la page est ouverte : on éteint */
   const reste = FIN - Date.now();
   if (reste < 2 ** 31 - 1) setTimeout(() => {

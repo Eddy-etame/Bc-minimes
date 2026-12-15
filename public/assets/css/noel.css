@@ -509,3 +509,7 @@ html[data-noel] .noel-hero .noel-prix__vu { flex-wrap: wrap; }
   .noel-pop .noel-prix { font-size: 2.5rem; }
   .noel-pop .noel-eco b { font-size: .95rem; }
 }
+
+/* la roue flottante cède la place à la carte de Noël du héros (petits téléphones : elle couvrait le bouton) */
+html[data-noel-carte-vue] .promo-wheel { opacity: 0 !important; pointer-events: none !important; transform: translate3d(0, 16px, 0) !important; transition: opacity .3s, transform .3s; }
+@media (max-width: 380px) { .noel-pilule em { display: none; } }
