@@ -15,7 +15,8 @@ const actif = noelActif();
         <li class="noel-hero__offre"><span class="noel-hero__duree">{o.duree}</span><Fragment set:html={prixNoel(o)} /></li>
       ))}
     </ul>
-    <p class="noel-hero__inclus">{INCLUS}</p>
+    <p class="noel-chrono" data-noel-chrono><span class="noel-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p>
+    <p class="noel-hero__inclus">{INCLUS} · en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></p>
     <a class="btn btn--lg btn--noel noel-hero__go" href={lienNoel("encart", "accueil")}><span>{BOUTON_NOEL}</span></a>
     <p class="noel-hero__apres"><a href="/tarifs/">Sans engagement, dès 36,99 € les 4 semaines →</a></p>
   </div>

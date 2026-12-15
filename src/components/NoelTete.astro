@@ -39,11 +39,19 @@ const offre = (o) => ({
   offeredBy: { "@id": "https://boxe-toulouse.com/#salle" },
 });
 const graphe = JSON.stringify({ "@context": "https://schema.org", "@graph": OFFRES_NOEL.map(offre) });
+
+/* LA SAISON (public/assets/js/noel-saison.js) : des étoiles découpées au
+   pochoir — le mode « Pochoir » du héros — tombent sur tout le site ; sous la
+   barre, les trois cordes du ring du berceau, enrubannées rouge et blanc
+   comme un sucre d'orge, nouées d'or aux poteaux. */
+const saison = `window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"pochoir",couleurs:["#ffffff","#ffffff","#f2b24a","#e8001c"],opacite:.6,nombre:innerWidth<760?28:46,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".bm-cordes"))return;var c=document.createElement("div");c.className="bm-cordes";c.setAttribute("aria-hidden","true");c.innerHTML="<i></i><i></i><i></i>";n.appendChild(c)}};`;
 ---
 {actif && (
   <>
     <script is:inline set:html={tete}></script>
-    <link rel="stylesheet" href="/assets/css/noel.css?v=b60" />
+    <script is:inline set:html={saison}></script>
+    <script is:inline src="/assets/js/noel-saison.js?v=2" defer></script>
+    <link rel="stylesheet" href="/assets/css/noel.css?v=b61" />
     {ld && <script is:inline type="application/ld+json" set:html={graphe}></script>}
   </>
 )}
