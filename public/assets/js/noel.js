@@ -233,15 +233,79 @@ export function boutonNav(ou) {
 }
 
 /** Point d'entrée, appelé par site.js une fois la roulette posée. */
+/* ======================= LA CLOCHE DU DERNIER ROUND =======================
+   Le berceau a trois rings ; au-dessus de l'accueil, sa cloche de ring pend
+   aux cordes enrubannées (le cadre de noel-saison.js), nouée d'un ruban
+   rouge et d'une étoile d'or. On la frappe : elle se balance et sonne (une
+   cloche de bronze synthétisée, rien à télécharger). Trois coups, c'est le
+   gong du round : « Dernier round ! » — les étoiles jaillissent et les
+   offres de Noël s'ouvrent. Un vrai bouton : clavier, lecteur d'écran. */
+function monterCloche(roulette) {
+  const hero = document.querySelector(".hero[data-hero]");
+  if (!hero || hero.querySelector(".bm-cloche")) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "noel-objet bm-cloche";
+  b.setAttribute("data-noel-seul", "");
+  b.setAttribute("aria-label", "Sonner la cloche du dernier round — trois coups ouvrent les offres de Noël");
+  b.innerHTML = `<span class="bm-cloche__fil" aria-hidden="true"></span>
+    <svg class="bm-cloche__svg" viewBox="0 0 64 72" aria-hidden="true">
+      <defs><radialGradient id="bmLaiton" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff1c2"/><stop offset=".3" stop-color="#e9b84f"/><stop offset=".72" stop-color="#a8701f"/><stop offset="1" stop-color="#5e3a0c"/></radialGradient></defs>
+      <path d="M32 11C22 3 13 8 19 13c4 3 9 0 13-2 4 2 9 5 13 2 6-5-3-10-13-2z" fill="#e8001c"/>
+      <path d="M30 12l-5 11 3-1 3-9zm4 0l5 11-3-1-3-9z" fill="#a80014"/>
+      <path d="M10 54c0-22 10-34 22-34s22 12 22 34z" fill="url(#bmLaiton)"/>
+      <rect x="6" y="54" width="52" height="6" rx="3" fill="#7a4d12"/>
+      <ellipse cx="23" cy="33" rx="4.5" ry="9" fill="#fff6d8" opacity=".5" transform="rotate(-20 23 33)"/>
+      <circle class="bm-cloche__battant" cx="32" cy="64" r="5" fill="#26262b"/>
+      <path d="M32 1.5l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9-2.9-2.6 3.9-.4z" fill="#f2b24a"/>
+    </svg>
+    <span class="bm-cloche__bulle" aria-hidden="true">Frappe-moi</span>`;
+  hero.appendChild(b);
+  const place = () => {
+    const nav = document.querySelector(".nav");
+    if (!nav) return;
+    const haut = nav.getBoundingClientRect().bottom + 13 - hero.getBoundingClientRect().top;
+    b.style.top = `${Math.max(0, Math.round(haut))}px`;
+  };
+  place();
+  addEventListener("resize", place);
+  let coups = 0, minuterie = 0;
+  b.addEventListener("click", () => {
+    coups++;
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => { coups = 0; b.classList.remove("is-pret"); }, 3200);
+    b.classList.remove("is-frappe"); void b.offsetWidth; b.classList.add("is-frappe");
+    const r = b.querySelector("svg").getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height * 0.7;
+    if (coups < 3) {
+      window.NoelSon?.cloche(1);
+      window.NoelEclat?.(x, y, 10);
+      b.querySelector(".bm-cloche__bulle").textContent = coups === 1 ? "Encore deux" : "Encore un";
+      b.classList.add("is-pret");
+      return;
+    }
+    coups = 0;
+    window.NoelSon?.cloche(3);
+    window.NoelEclat?.(x, y, 40);
+    b.querySelector(".bm-cloche__bulle").textContent = "Dernier round !";
+    b.classList.add("is-gong");
+    setTimeout(() => { b.classList.remove("is-gong", "is-pret"); b.querySelector(".bm-cloche__bulle").textContent = "Frappe-moi"; ouvrirPanneau(roulette, true); }, 1100);
+  });
+}
+
 export function monterNoel({ roulette } = {}) {
   if (!noelActif()) {
     document.documentElement.removeAttribute("data-noel");
     return;
   }
   armerPanneau(roulette);
+  monterCloche(roulette);
   /* la nuit tombe sur le 31 pendant que la page est ouverte : on éteint */
   const reste = FIN - Date.now();
-  if (reste < 2 ** 31 - 1) setTimeout(() => document.documentElement.removeAttribute("data-noel"), reste + 1000);
+  if (reste < 2 ** 31 - 1) setTimeout(() => {
+    document.documentElement.removeAttribute("data-noel");
+    document.documentElement.setAttribute("data-noel-fini", "");
+  }, reste + 1000);
 }
 
 /* ===================== LES GRILLES DE PRIX : NOËL D'ABORD ==============

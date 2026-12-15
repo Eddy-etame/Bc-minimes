@@ -464,3 +464,31 @@ html:not([data-noel]) .noel-chrono { display: none; }
   .noel-chrono b { font-size: 1.2rem; }
   .noel-chrono__l { font-size: .56rem; margin-right: .4rem; }
 }
+
+/* =====================================================================
+   LA CLOCHE DU DERNIER ROUND (accueil) — pendue aux cordes du ring
+   ===================================================================== */
+.bm-cloche { position: absolute; right: 17%; top: 106px; z-index: 6; width: 76px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; justify-items: center; transform-origin: 50% 0; animation: bmBalance 5.5s ease-in-out infinite; }
+.bm-cloche__fil { width: 3px; height: 34px; border-radius: 2px;
+  background: repeating-linear-gradient(180deg, #e8001c 0 5px, #fff 5px 10px); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.bm-cloche__svg { width: 76px; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(242,178,74,.25)); margin-top: -4px; }
+.bm-cloche__bulle { margin-top: .35rem; font: 700 .62rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  color: #17120a; background: #f2b24a; padding: .32rem .5rem; border-radius: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.bm-cloche:hover .bm-cloche__svg, .bm-cloche:focus-visible .bm-cloche__svg { filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(242,178,74,.6)); }
+.bm-cloche:focus-visible { outline: 2px solid #f2b24a; outline-offset: 4px; border-radius: 8px; }
+/* au repos, elle se balance à peine ; frappée, elle part et revient */
+@keyframes bmBalance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.bm-cloche.is-frappe { animation: bmFrappe .9s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes bmFrappe { 0% { transform: rotate(0); } 15% { transform: rotate(18deg); } 35% { transform: rotate(-13deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+.bm-cloche.is-frappe .bm-cloche__battant { animation: bmBattant .9s ease-out; }
+@keyframes bmBattant { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } }
+.bm-cloche.is-gong .bm-cloche__bulle { background: #e8001c; color: #fff; transform: scale(1.12); }
+.bm-cloche.is-pret .bm-cloche__bulle { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .bm-cloche, .bm-cloche.is-frappe, .bm-cloche.is-frappe .bm-cloche__battant { animation: none; } }
+@media (max-width: 760px) {
+  .bm-cloche { right: auto; left: 14px; width: 52px; }
+  .bm-cloche__svg { width: 52px; }
+  .bm-cloche__fil { height: 18px; }
+  .bm-cloche__bulle { font-size: .52rem; padding: .25rem .38rem; }
+}
