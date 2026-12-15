@@ -453,3 +453,14 @@ html:not([data-noel]) .noel-chrono { display: none; }
 .noel-bandeau__jours--chrono { font-variant-numeric: tabular-nums; min-width: 8.2em; text-align: center; }
 /* la barre : « ★ Noël » se voyait à peine sur la vidéo — il prend la pastille du site */
 .nav:not(.is-scrolled) .nav__links a.nav__noel { color: #ffd98a; text-shadow: 0 0 12px rgba(242,178,74,.6), 0 1px 2px rgba(0,0,0,.6); }
+
+/* le pop-up écrit le paiement en 3x avec ses vraies dates */
+.noel-pop__3x { font-size: .8rem; line-height: 1.4; opacity: .85; margin: 0; }
+
+/* téléphone : le héros garde son lettrage — l'échéancier 3x passe au pop-up, la pendule rapetisse */
+@media (max-width: 760px) {
+  .noel-hero__3x { display: none; }
+  .noel-chrono { margin: .2rem 0 .1rem; padding: .3rem .55rem .28rem; }
+  .noel-chrono b { font-size: 1.2rem; }
+  .noel-chrono__l { font-size: .56rem; margin-right: .4rem; }
+}
