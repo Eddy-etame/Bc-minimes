@@ -55,7 +55,8 @@ export function initHero() {
     if (video.readyState >= 1) capVideoLoop(video);
     else video.addEventListener("loadedmetadata", () => capVideoLoop(video), { once: true });
   }
-  if (!reduce && gsap) { try { initWebGL(hero); } catch (e) { /* B falls back to plain video */ } }
+  /* la vue « Shader » n'a plus de bouton (15/12) : on ne paie plus son WebGL pour rien */
+  if (!reduce && gsap && document.getElementById("hero-toggle")) { try { initWebGL(hero); } catch (e) { /* B falls back to plain video */ } }
 }
 
 function setupToggle(hero) {
