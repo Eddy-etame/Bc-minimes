@@ -316,3 +316,12 @@ export const CARTES_NOEL = [
   { ...OFFRES_NOEL[1], nom: "Noël · 3 mois", accroche: "Trois mois pour savoir si le ring te tient", items: ["Cours illimités, toutes disciplines", "Les 5 salles du réseau", "Badge et frais d’inscription inclus", "Aucun prélèvement ensuite"] },
 ];
 export const cartesNoel = () => (noelActif() ? CARTES_NOEL : []);
+/* LA VITRINE DES DEUX AFFICHES (Eddy, 17/12 au soir : « now applicable to all the websites ») — au-dessus du
+   bouton de l'assistant, le bloc du prix de l'affiche (le talon) grandit en affiche entière, six mois puis trois,
+   et redevient talon ; jamais pendant que l'assistant est ouvert (public/assets/js/noel-vitrine.js). */
+if (typeof document !== "undefined" && noelActif()) {
+  window.NOEL_VITRINE = { fin: NOEL_FIN, source: "boxe-toulouse.com", images: "/assets/img/noel/vitrine/", ancre: ".promo-wheel:not(.promo-wheel--inline)", efface: ".promo-wheel:not(.promo-wheel--inline)", talon: false, chat: "#bcm-chat:not([hidden]), .bc-amorce",
+    muet: () => !!(window.NOEL_SAISON && window.NOEL_SAISON.muet && window.NOEL_SAISON.muet()) };
+  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=1"; document.head.appendChild(l); }
+  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=1"; s.defer = true; document.head.appendChild(s); }
+}
