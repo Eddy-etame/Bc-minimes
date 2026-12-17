@@ -278,12 +278,45 @@ function caleLettrage() {
 
 /** Point d'entrée, appelé par site.js une fois la roulette posée. */
 
+/* FAQ (Eddy, 17/12 : « 2. yes ») — dans une réponse qui donne un prix courant (abonnement ou badge),
+   l'offre de Noël passe devant : sa phrase se pose juste avant la phrase du prix, la réponse reste
+   entière, et la phrase s'efface d'elle-même à minuit le 31 ([data-noel-seul]). */
+const PHRASE_FAQ = `Jusqu’au 31 décembre, le gong de Noël sonne avant : <a class="noel-lien" href="${lienNoel("faq")}" target="_blank" rel="noopener"><strong>149 € pour six mois</strong></a> au lieu de 250 €, <a class="noel-lien" href="${lienNoel("faq")}" target="_blank" rel="noopener"><strong>99 € pour trois</strong></a> au lieu de 150 €, réglés une fois, badge d’accès et inscription dedans.`;
+function faqNoel() {
+  const PRIX = /(36|44|34)[,.]99/;
+  const poser = () => document.querySelectorAll(".faq details, .dp-faq details, details.faq, .faq > section, .faq__item").forEach((d) => {
+    if (d.querySelector(".noel-faq")) return;
+    const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && n.parentElement.closest("summary, h3, .faq__q") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const m = PRIX.exec(n.data);
+      if (!m) continue;
+      /* le début de la phrase du prix ; si elle renvoie à la précédente (« Elle ouvre le tarif… »), on remonte
+         d'une phrase : la phrase de Noël ne coupe jamais un pronom de ce qu'il désigne */
+      const bord = (x) => Math.max(x.lastIndexOf(". "), x.lastIndexOf("? "), x.lastIndexOf("! "));
+      let k = bord(n.data.slice(0, m.index));
+      while (k >= 0 && /^(?:(?:Elles?|Ils?|Celle|Celui|Ceux|Cela|Ce)\b|C[’'])/.test(n.data.slice(k + 2))) k = bord(n.data.slice(0, k));
+      const suite = k < 0 ? n : n.splitText(k + 2);
+      const s = document.createElement("span");
+      s.className = "noel-phrase noel-faq";
+      s.setAttribute("data-noel-seul", "");
+      s.innerHTML = PHRASE_FAQ + " ";
+      suite.parentNode.insertBefore(s, suite);
+      break;
+    }
+  });
+  poser();
+  addEventListener("load", poser);
+  document.querySelectorAll(".faq, .dp-faq").forEach((z) => new MutationObserver(poser).observe(z, { childList: true, subtree: true }));
+}
 export function monterNoel({ roulette } = {}) {
   if (!noelActif()) {
     document.documentElement.removeAttribute("data-noel");
     return;
   }
   armerPanneau(roulette);
+  faqNoel();
   caleLettrage();
   addEventListener("resize", caleLettrage);
   addEventListener("load", () => { caleLettrage(); setTimeout(caleLettrage, 2600); });
@@ -322,6 +355,6 @@ export const cartesNoel = () => (noelActif() ? CARTES_NOEL : []);
 if (typeof document !== "undefined" && noelActif()) {
   window.NOEL_VITRINE = { fin: NOEL_FIN, source: "boxe-toulouse.com", images: "/assets/img/noel/vitrine/", ancre: ".promo-wheel:not(.promo-wheel--inline)", efface: ".promo-wheel:not(.promo-wheel--inline)", talon: false, chat: "#bcm-chat:not([hidden]), .bc-amorce",
     muet: () => !!(window.NOEL_SAISON && window.NOEL_SAISON.muet && window.NOEL_SAISON.muet()) };
-  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=2"; document.head.appendChild(l); }
-  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=2"; s.defer = true; document.head.appendChild(s); }
+  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=3"; document.head.appendChild(l); }
+  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=3"; s.defer = true; document.head.appendChild(s); }
 }
