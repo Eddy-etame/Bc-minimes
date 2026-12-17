@@ -131,7 +131,7 @@ function renderTarifs() {
       <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "accueil-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
     </article>`).join("");
   $("#tarifs").innerHTML = noel + TARIFS.map(
-    (t) => `<article class="tarif ${t.highlight ? "tarif--hot" : ""}">
+    (t) => `<article class="tarif ${t.highlight ? "tarif--hot" : ""}"${/36,99|44,99/.test(t.price) ? " data-hors-noel" : ""}>
       ${t.badge ? `<span class="tarif__badge">${t.badge}</span>` : ""}
       <h3 class="tarif__name">${t.name}</h3>
       <div class="tarif__price">${prixGrand(t.price)}<small> ${t.period}</small></div>

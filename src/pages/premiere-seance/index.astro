@@ -569,7 +569,8 @@ const materiel = [
           <span class="eyebrow">Ce que ça coûte</span>
           <h2 class="display display--sm" style="margin:1rem 0 1.2rem">Dix euros, <span class="tint">et on se voit.</span></h2>
           <p class="lead">La séance d’essai est à <b>10 €</b> : la discipline que tu veux, gants et protections prêtés, sans dossier et sans engagement.</p>
-          <p class="muted" style="margin-top:1.2rem">Et si tu sais déjà que tu vas revenir, ne paie pas deux fois. L’abonnement est à <b style="color:var(--bone)">36,99 €</b> toutes les quatre semaines avec ta carte étudiante, <b style="color:var(--bone)">44,99 €</b> sinon : cours illimités, toutes les disciplines, et tu t’arrêtes quand tu veux. Les formules comptant sur 3, 6 ou 12 mois et l’école dès 3 ans sont détaillées sur <a href="/tarifs/" style="color:var(--bone);text-decoration:underline">la page tarifs</a>.</p>
+          <p data-hors-noel class="muted" style="margin-top:1.2rem">Et si tu sais déjà que tu vas revenir, ne paie pas deux fois. L’abonnement est à <b style="color:var(--bone)">36,99 €</b> toutes les quatre semaines avec ta carte étudiante, <b style="color:var(--bone)">44,99 €</b> sinon : cours illimités, toutes les disciplines, et tu t’arrêtes quand tu veux. Les formules comptant sur 3, 6 ou 12 mois et l’école dès 3 ans sont détaillées sur <a href="/tarifs/" style="color:var(--bone);text-decoration:underline">la page tarifs</a>.</p>
+        <p data-noel-seul class="noel-phrase muted" style="margin-top:1.2rem">Et si tu sais déjà que tu vas revenir, ne paie pas deux fois : jusqu’au 31 décembre, <b style="color:var(--bone)">149&nbsp;€</b> ouvrent six mois de cours illimités et <b style="color:var(--bone)">99&nbsp;€</b> en ouvrent trois, badge et inscription compris, en un seul paiement.</p>
         </div>
         <div class="prix-note" data-reveal>
           {noel && (
@@ -583,12 +584,14 @@ const materiel = [
               <a class="btn btn--noel noel-duo__go" data-magnetic href={lienNoel("piege", "premiere-seance")}><span>{BOUTON_NOEL}</span></a>
             </div>
           )}
-          <div class="prix-note__v"><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>36</b><i>€99</i></span></span><span class="sr-only">36,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">étudiant · carte étudiante requise</span></div>
-          <div class="prix-note__v"><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>44</b><i>€99</i></span></span><span class="sr-only">44,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">adulte · 4 semaines</span></div>
-          <p class="muted">{noel ? "Jusqu’au 31 décembre, Noël passe en tête ; derrière, deux tarifs aux mêmes cours illimités, sans durée minimale." : "Deux tarifs, les mêmes cours illimités, et aucune durée minimale à tenir."}</p>
+          <div class="prix-note__v" data-hors-noel><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>36</b><i>€99</i></span></span><span class="sr-only">36,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">étudiant · carte étudiante requise</span></div>
+          <div class="prix-note__v" data-hors-noel><span class="prix"><span aria-hidden="true"><span class="prix__v"><b>44</b><i>€99</i></span></span><span class="sr-only">44,99 €</span></span><br><span style="font-size:.34em;letter-spacing:.12em;color:var(--muted)">adulte · 4 semaines</span></div>
+          <p class="muted">{noel ? "Jusqu’au 31 décembre, ces deux prix-là, réglés une fois : rien ne se prélève ensuite." : "Deux tarifs, les mêmes cours illimités, et aucune durée minimale à tenir."}</p>
           <div class="prix-note__cta">
-            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Étudiant · 36,99€</span></a>
-            <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Adulte · 44,99€</span></a>
+            <a class="btn btn--noel" data-noel-seul data-magnetic href="https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=cta&utm_campaign=noel-2026&utm_content=premiere-seance"><span>JE PROFITE DES OFFRES DE NOËL</span></a>
+          <a data-hors-noel class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Étudiant · 36,99€</span></a>
+            <a class="btn btn--noel" data-noel-seul data-magnetic href="https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=cta&utm_campaign=noel-2026&utm_content=premiere-seance"><span>JE PROFITE DES OFFRES DE NOËL</span></a>
+          <a data-hors-noel class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Adulte · 44,99€</span></a>
             <a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=lien&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Je viens essayer · 10€</span></a>
           </div>
         </div>

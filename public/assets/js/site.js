@@ -6,7 +6,7 @@
 import { NAV, LINKS, SALLE, MEDIA, CTA, CTA_HREF, NETWORK, PROMOS, prixVisuel } from "./data.js?v=b59";
 /* Noël 2026 : la roulette, la barre et le menu lisent leurs offres de Noël
    ici ; après le 31/12 à 23 h 59, ces fonctions rendent le site d'avant. */
-import { offresRoulette, boutonNav, monterNoel, noelActif } from "./noel.js?v=b59";
+import { offresRoulette, boutonNav, monterNoel, noelActif, ctaNoel } from "./noel.js?v=b59";
 /* L’assistant : il promeut la pastille `.chatbot` (qui reste un lien tel:
    dans le HTML) en vraie conversation. Voir armChatbot() plus bas — le
    module ne descend QU’À l’intention de parler, jamais au premier rendu. */
@@ -165,7 +165,7 @@ function mountFooter() {
             <p>${SALLE.address.full}</p>
             <p><a href="tel:${SALLE.phoneHref}">${SALLE.phone}</a></p>
             <p>${SALLE.hours}</p>
-            <a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}" style="margin-top:1rem"><span>${CTA.primary}</span></a>
+            ${noelActif() ? ctaNoel("pied", "footer__noel") : `<a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}" style="margin-top:1rem"><span>${CTA.primary}</span></a>`}
           </div>
           ${cols.map((c) => `<div class="footer__col"><h4>${c.h}</h4>${c.links.map((l) => l.ext ? extLink(l.href, l.label) : `<a href="${l.href}">${l.label}</a>`).join("")}</div>`).join("")}
         </div>

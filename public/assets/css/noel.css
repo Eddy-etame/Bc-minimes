@@ -513,3 +513,12 @@ html[data-noel] .noel-hero .noel-prix__vu { flex-wrap: wrap; }
 /* la roue flottante cède la place à la carte de Noël du héros (petits téléphones : elle couvrait le bouton) */
 html[data-noel-carte-vue] .promo-wheel { opacity: 0 !important; pointer-events: none !important; transform: translate3d(0, 16px, 0) !important; transition: opacity .3s, transform .3s; }
 @media (max-width: 380px) { .noel-pilule em { display: none; } }
+/* =====================================================================
+   SAISON SEULE, PARTOUT (Eddy, 17/12 : « the 36 and 44 offers are still
+   there »). Jusqu'au 31 à minuit, plus d'étudiant ni d'adulte à l'écran :
+   liens, cartes, chiffres et phrases marqués [data-hors-noel], cachés,
+   pas retirés — ils reviennent seuls à minuit.
+   ===================================================================== */
+html[data-noel] [data-hors-noel] { display: none !important; }
+.noel-phrase strong, .noel-phrase b { text-decoration: underline; text-decoration-color: var(--noel-or); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.footer__noel { margin-top: 1rem; }

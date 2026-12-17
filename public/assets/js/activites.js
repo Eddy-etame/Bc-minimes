@@ -15,6 +15,7 @@
       ment plus : il le dit et renvoie vers l’accès libre.
    ===================================================================== */
 import { LINKS, CTA, CTA_HREF } from "./data.js?v=b59";
+import { noelActif, ctaNoel } from "./noel.js?v=b59";
 import { DISCIPLINES } from "./data-disciplines.js?v=b59";
 import { PLANNING } from "./data-planning.js?v=b59";
 
@@ -79,7 +80,7 @@ function renderRows() {
         <p class="act__for"><span>Pour qui</span>${d.for}</p>
         <ul class="act__points">${d.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <div class="act__cta">
-          <a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>
+          ${noelActif() ? ctaNoel("activites-" + (i + 1)) : `<a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>`}
           ${ctaOf(d)}
         </div>
       </div>

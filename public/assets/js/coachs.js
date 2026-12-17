@@ -5,6 +5,7 @@
    Loi §0.10 : nom ≡ photo, jamais de stock, jamais de croisement.
    ===================================================================== */
 import { COACHES, LINKS, CTA, CTA_HREF } from "./data.js?v=b59";
+import { noelActif, ctaNoel } from "./noel.js?v=b59";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -27,7 +28,7 @@ function renderPillar() {
       <ul class="pillar__disc">${c.disciplines.map((d) => `<li>${d}</li>`).join("")}</ul>
       <p class="pillar__bio">${c.bio}</p>
       <div class="pillar__cta">
-        <a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>
+        ${noelActif() ? ctaNoel("coachs") : `<a class="btn btn--primary" data-magnetic href="${CTA_HREF.primary}"><span>${CTA.primary}</span></a>`}
         <a class="btn btn--ghost" data-magnetic href="/plannings/"><span>Voir le planning</span></a>
       </div>
     </div>`;

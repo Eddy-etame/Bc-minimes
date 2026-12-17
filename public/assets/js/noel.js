@@ -229,6 +229,11 @@ export function offresRoulette(quotidiennes) {
 
 /** L'entrée de Noël dans la barre (un lien de plus, doré) et dans le menu
     (le bouton maison, en or) : rien après l'heure. */
+/** LE BOUTON DE NOËL DES PAGES (17/12) : là où « Je m’inscris · 44,99€ » vendait l'adulte
+    (cartes des activités, coachs, pied de page), le texte imposé et la page de Noël. */
+export const ctaNoel = (contenu, cls = "") =>
+  `<a class="btn btn--noel${cls ? " " + cls : ""}" data-noel-seul data-magnetic href="${lienNoel("cta", contenu)}"><span>${BOUTON_NOEL}</span></a>`;
+
 export function boutonNav(ou) {
   if (!noelActif()) return "";
   /* la pilule de la barre : à Noël, elle remplace « Je m’inscris » (Eddy, 15/12) */
