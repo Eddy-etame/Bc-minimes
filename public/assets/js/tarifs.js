@@ -35,7 +35,7 @@ function renderOffers() {
   if (!box) return;
   box.innerHTML = cartesNoel().map(carteNoel).join("") + PROMOS.cards
     .map(
-      (c) => `<article class="offer ${c.highlight ? "offer--hot" : ""}"${/36,99|44,99/.test(c.price) ? " data-hors-noel" : ""}>
+      (c) => `<article class="offer ${c.highlight ? "offer--hot" : ""}">
         ${c.tag ? `<span class="offer__tag">${c.tag}</span>` : ""}
         <h3 class="offer__name">${c.name}</h3>
         <div class="offer__price">

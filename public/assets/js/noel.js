@@ -115,7 +115,7 @@ function panneauHTML() {
       </li>`).join("");
   return `
     <button class="noel-pop__x" type="button" data-noel-fermer aria-label="Fermer les offres de Noël"><span aria-hidden="true">✕</span></button>
-    <div class="noel-pop__visuel"><img src="/assets/img/noel/ring-sapin-640.webp" srcset="/assets/img/noel/ring-sapin-640.webp 640w, /assets/img/noel/ring-sapin-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="622" alt="" decoding="async" /></div>
+    <div class="noel-pop__visuel"><img src="/assets/img/noel/ring-sapin-640.webp" srcset="/assets/img/noel/ring-sapin-640.webp 640w, /assets/img/noel/ring-sapin-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 1200px" width="1200" height="622" alt="" decoding="async" /></div>
     <div class="noel-pop__boite">
       <p class="noel-pop__kicker"><span aria-hidden="true">★</span> Offres de Noël · ${c.court}</p>
       <h2 class="noel-pop__titre" id="noel-pop-titre" data-pour-moi="Six mois de ring sous le sapin." data-cadeau="Offre-lui six mois de ring.">Six mois de ring sous le sapin.</h2>
@@ -135,6 +135,8 @@ function ouvrirPanneau(roulette) {
   if (document.querySelector("dialog.noel-pop")) return;
   const d = document.createElement("dialog");
   d.className = "noel-pop";
+  /* la molette appartient au pop-up (17/12) : Lenis la laissait à la page, qui défilait derrière */
+  d.setAttribute("data-lenis-prevent", "");
   d.setAttribute("aria-labelledby", "noel-pop-titre");
   d.setAttribute("aria-modal", "true");
   d.innerHTML = panneauHTML();
@@ -160,6 +162,7 @@ function ouvrirPanneau(roulette) {
   /* un clic hors de la boîte tombe sur le <dialog> lui-même (le voile) */
   d.addEventListener("click", (e) => { if (e.target === d) fermer(); });
   d.addEventListener("close", () => {
+    window.BC?.lenis?.start();
     document.documentElement.classList.remove("noel-pop-ouvert");
     roulette?.classList.remove("is-hidden-noel");
     setTimeout(() => d.remove(), 400);
@@ -168,6 +171,7 @@ function ouvrirPanneau(roulette) {
   roulette?.classList.add("is-hidden-noel");
   /* noel-pop-vu : l'assistant ne se présente plus pendant cette visite */
   document.documentElement.classList.add("noel-pop-ouvert", "noel-pop-vu");
+  window.BC?.lenis?.stop();
   d.showModal();
   /* le focus va au choix « pour qui », pas sur la croix : c'est la
      question qu'on pose ; la croix reste à un Tab arrière */
@@ -177,7 +181,9 @@ function ouvrirPanneau(roulette) {
 
 function armerPanneau(roulette) {
   const page = document.body.dataset.page || "";
-  if (PAGES_CALMES.has(page) || document.querySelector("form")) return;
+  /* une page à formulaire reste calme — mais le formulaire de l'assistant ne compte pas : monté avant le
+     pop-up, il l'empêchait de s'armer sur l'accueil, au hasard de l'ordre de chargement (17/12) */
+  if (PAGES_CALMES.has(page) || [...document.querySelectorAll("form")].some((f) => !f.closest("#bcm-chat"))) return;
   if (dejaVu() || typeof HTMLDialogElement !== "function") return;
 
   let fait = false, minuterie = 0;

@@ -466,8 +466,7 @@ import SiteContent from "../../components/SiteContent.astro";
       <div class="wrap">
         <span class="eyebrow" data-reveal>Tarifs · <span id="season">Saison 2026 — 2027</span></span>
         <h1 class="display" style="margin:1rem 0 0"><span class="reveal-mask"><span>Le prix, </span></span><span class="reveal-mask"><span class="tint">sans détour.</span></span></h1>
-        <p data-hors-noel class="lead page-head__lead" data-reveal>36,99 € si tu as ta carte étudiante, 44,99 € sinon : quatre semaines, toutes les disciplines, et tu arrêtes quand tu veux. Tout est dessous, noir sur blanc.</p>
-        <p data-noel-seul class="noel-phrase lead page-head__lead" data-reveal>149&nbsp;€ pour six mois, 99&nbsp;€ pour trois, badge et inscription compris : jusqu’au 31 décembre, c’est le prix de Noël, réglé une fois. Tout est dessous, noir sur blanc.</p>
+        <p class="lead page-head__lead" data-reveal>36,99 € si tu as ta carte étudiante, 44,99 € sinon : quatre semaines, toutes les disciplines, et tu arrêtes quand tu veux. Tout est dessous, noir sur blanc.</p>
         <div class="tar-note" aria-hidden="true" data-reveal>
           {noel && OFFRES_NOEL.map((o) => (
             <>
@@ -475,17 +474,17 @@ import SiteContent from "../../components/SiteContent.astro";
               <div class="tar-note__l" data-noel-seul>Noël · {o.duree} · badge inclus</div>
             </>
           ))}
-          <div data-hors-noel class="tar-note__v"><span class="prix__v"><b>36</b><i>€99</i></span></div>
-          <div data-hors-noel class="tar-note__l">Étudiant · carte étudiante requise</div>
-          <div data-hors-noel class="tar-note__v tar-note__v--2"><span class="prix__v"><b>44</b><i>€99</i></span></div>
-          <div data-hors-noel class="tar-note__l">Adulte</div>
-          <div data-hors-noel class="tar-note__s">4 semaines · toutes disciplines · sans engagement</div>
+          <div class="tar-note__v"><span class="prix__v"><b>36</b><i>€99</i></span></div>
+          <div class="tar-note__l">Étudiant · carte étudiante requise</div>
+          <div class="tar-note__v tar-note__v--2"><span class="prix__v"><b>44</b><i>€99</i></span></div>
+          <div class="tar-note__l">Adulte</div>
+          <div class="tar-note__s">4 semaines · toutes disciplines · sans engagement</div>
         </div>
         <div class="tar-head__meta" data-reveal>
           {noel && <span data-noel-seul><b>149€</b> Noël, 6 mois</span>}
           {noel && <span data-noel-seul><b>99€</b> Noël, 3 mois</span>}
-          <span data-hors-noel><b>36,99€</b> étudiant, sur carte</span>
-          <span data-hors-noel><b>44,99€</b> adulte, sans engagement</span>
+          <span><b>36,99€</b> étudiant, sur carte</span>
+          <span><b>44,99€</b> adulte, sans engagement</span>
           <span>Accès aux <b>5 salles</b></span>
         </div>
       </div>
@@ -504,8 +503,7 @@ import SiteContent from "../../components/SiteContent.astro";
             <span class="eyebrow">Les formules</span>
             <h2 class="display display--sm" style="margin-top:1rem">Choisis ton <span class="tint">entrée</span></h2>
           </div>
-          <p data-hors-noel class="muted" data-reveal style="max-width:34ch">L’étudiant à 36,99€ avec sa carte, l’adulte à 44,99€, chaque fois pour quatre semaines. Le comptant, si tu aimes mieux tout régler d’un coup. L’école pour les petits. Et l’essai à 10€, si tu veux d’abord juste pousser la porte — <a href="/premiere-seance/" style="color:var(--bone);text-decoration:underline">voilà comment elle se passe</a>.</p>
-        <p data-noel-seul class="noel-phrase muted" data-reveal style="max-width:34ch">Jusqu’au 31 décembre, Noël ouvre la grille : six mois ou trois, réglés une fois. Le comptant à l’année, si tu aimes mieux tout régler d’un coup. L’école pour les petits. Et l’essai à 10&nbsp;€, si tu veux d’abord juste pousser la porte.</p>
+          <p class="muted" data-reveal style="max-width:34ch">L’étudiant à 36,99€ avec sa carte, l’adulte à 44,99€, chaque fois pour quatre semaines. Le comptant, si tu aimes mieux tout régler d’un coup. L’école pour les petits. Et l’essai à 10€, si tu veux d’abord juste pousser la porte — <a href="/premiere-seance/" style="color:var(--bone);text-decoration:underline">voilà comment elle se passe</a>.</p>
         </div>
         <div class="offers" id="offers" data-reveal-group></div>
         <div class="bonus" data-reveal id="bonus"></div>
@@ -562,7 +560,7 @@ import SiteContent from "../../components/SiteContent.astro";
         <p class="lead" data-reveal>Un billet de 10 pour toutes les disciplines. Si tu reviens, on parlera abonnement — pas avant.</p>
         <div class="gong__cta" data-reveal>
           <a class="btn btn--noel" data-noel-seul data-magnetic href="https://boutique.boxingcenter.fr/offre-noel?utm_source=boxe-toulouse.com&utm_medium=cta&utm_campaign=noel-2026&utm_content=tarifs"><span>JE PROFITE DES OFFRES DE NOËL</span></a>
-          <a data-hors-noel class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Je m’inscris · 44,99€</span></a><a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Tester une séance · 10€</span></a>
+          <a class="btn btn--primary" data-magnetic href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&step=1&utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Je m’inscris · 44,99€</span></a><a class="btn btn--ghost" data-magnetic href="https://boutique.boxingcenter.fr/seance-essai?utm_source=site&utm_medium=cta&utm_campaign=noel-2026&utm_content=bc-minimes"><span>Tester une séance · 10€</span></a>
           <a class="btn btn--ghost" data-magnetic href="/premiere-seance/"><span>Comment se passe une première séance</span></a>
           <a class="btn btn--ghost" data-magnetic href="tel:+33562244682"><span>05 62 24 46 82</span></a>
         </div>
